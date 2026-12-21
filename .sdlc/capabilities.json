@@ -1,0 +1,5 @@
+{
+    "version": 1,
+    "description": "Capability evidence per invocation fingerprint. Empty: no automated control is established for any fingerprint, so every reviewer stays on the manual fallback. Entries are added only after reviewed live canary results.",
+    "entries": []
+}

@@ -1,0 +1,86 @@
+{
+    "version": 1,
+    "project": "jewelglass-arcade",
+    "active_app_root": "jewelglass-arcade",
+    "sync_bundles": [
+        "jewelglass-arcade/assets/game",
+        "jewelglass-arcade/build/jewelglass-arcade",
+        "jewelglass-arcade/build/webflow-upload"
+    ],
+    "required_review_kinds": ["implementation"],
+    "policy_paths": [
+        "AGENTS.md",
+        "STORE_COMPLIANCE_CHECKLIST.md",
+        "jewelglass-arcade/lib/game_location.dart",
+        "jewelglass-arcade/assets/game/catalog.json",
+        "jewelglass-arcade/android/app/src/main/AndroidManifest.xml",
+        "jewelglass-arcade/ios/Runner/Info.plist"
+    ],
+    "metadata_exclusions": [
+        ".sdlc/reviews/**",
+        ".sdlc/evidence/**",
+        ".sdlc/PROGRESS.md",
+        ".sdlc/plans/**"
+    ],
+    "denied_secret_paths": [
+        "jewelglass-arcade/android/key.properties",
+        "**/*.keystore",
+        "**/*.jks",
+        "**/.env*"
+    ],
+    "progress_markers": ["Open:", "NOT_TESTED", "Open limits", "deferred", "BLOCKED"],
+    "default_risk": "MEDIUM",
+    "risk_rules": [
+        {"glob": "jewelglass-arcade/lib/**", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/android/app/build.gradle*", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/android/app/src/main/AndroidManifest.xml", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/android/key.properties", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/ios/Runner/Info.plist", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/assets/game/engine-v2.js", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/assets/game/catalog.json", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/pubspec.yaml", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/pubspec.lock", "level": "HIGH"},
+        {"glob": "AGENTS.md", "level": "HIGH"},
+        {"glob": "STORE_COMPLIANCE_CHECKLIST.md", "level": "HIGH"},
+        {"glob": ".sdlc/guards.json", "level": "HIGH"},
+        {"glob": ".sdlc/capabilities.json", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/assets/game/game.js", "level": "MEDIUM"},
+        {"glob": "jewelglass-arcade/assets/game/rewards-v2.js", "level": "MEDIUM"},
+        {"glob": "jewelglass-arcade/assets/game/styles.css", "level": "MEDIUM"},
+        {"glob": "jewelglass-arcade/assets/game/index.html", "level": "MEDIUM"},
+        {"glob": "jewelglass-arcade/scripts/**", "level": "MEDIUM"},
+        {"glob": "jewelglass-arcade/test/**", "level": "LOW"},
+        {"glob": "*.md", "level": "LOW"},
+        {"glob": ".sdlc/plans/**", "level": "LOW"},
+        {"glob": ".sdlc/reviews/**", "level": "LOW"},
+        {"glob": ".sdlc/evidence/**", "level": "LOW"},
+        {"glob": ".sdlc/PROGRESS.md", "level": "LOW"},
+        {"glob": ".sdlc/*.md", "level": "LOW"}
+    ],
+    "required_checks": {
+        "js-syntax": {
+            "command": "node --check assets/game/game.js && node --check assets/game/engine-v2.js && node --check assets/game/rewards-v2.js",
+            "cwd": "jewelglass-arcade",
+            "when": "any assets/game/*.js change"
+        },
+        "flutter-analyze": {
+            "command": "flutter analyze",
+            "cwd": "jewelglass-arcade",
+            "when": "any lib/**, test/**, or pubspec.yaml change"
+        },
+        "flutter-test": {
+            "command": "flutter test",
+            "cwd": "jewelglass-arcade",
+            "when": "any lib/**, test/**, or catalog.json change"
+        },
+        "slot-rtp-sim": {
+            "command": "node scripts/simulate_slots.mjs",
+            "cwd": "jewelglass-arcade",
+            "when": "any engine-v2.js math or payout change"
+        },
+        "bundle-sync": {
+            "description": "Verify SHA-256 parity of edited web files across assets/game, build/jewelglass-arcade, and build/webflow-upload",
+            "when": "any assets/game/** change"
+        }
+    }
+}

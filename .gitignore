@@ -1,0 +1,27 @@
+# Signing & secrets (never commit)
+**/android/key.properties
+**/android/local.properties
+**/*.keystore
+**/*.jks
+**/*.p12
+**/*.pem
+**/.env
+**/.env.*
+
+# Flutter / Gradle / IDE build outputs
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/.gradle/
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/.idea/
+**/*.iml
+.DS_Store
+Thumbs.db
+
+# Local SDLC evidence outputs (keep evidence/README.md)
+.sdlc/evidence/*
+!.sdlc/evidence/README.md
