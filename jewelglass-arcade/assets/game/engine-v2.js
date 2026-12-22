@@ -1333,14 +1333,26 @@
       if (!AC) return null;
       if (!this.ctx) {
         this.ctx = new AC();
+        // Stops loud wins from distorting when they play over the music.
+        const limiter = this.ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 3;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.002;
+        limiter.release.value = 0.12;
+        limiter.connect(this.ctx.destination);
+        this.output = limiter;
+
         this.musicGain = this.ctx.createGain();
-        this.musicGain.connect(this.ctx.destination);
+        this.musicGain.gain.value = 1.15;
+        this.musicGain.connect(limiter);
 
         this.sfxGain = this.ctx.createGain();
-        this.sfxGain.gain.value = 0.42;
-        this.sfxGain.connect(this.ctx.destination);
+        this.sfxGain.gain.value = 1.3;
+        this.sfxGain.connect(limiter);
       }
-      if (this.ctx.state === "suspended") {
+      // iOS also reports "interrupted", for example after a phone call.
+      if (this.ctx.state !== "running") {
         this.ctx.resume().catch(() => {});
       }
       return this.ctx;
