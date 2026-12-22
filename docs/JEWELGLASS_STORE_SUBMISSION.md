@@ -13,7 +13,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - [x] **Unique application ID & namespace:** `com.jewelglass.arcade` (`android/app/build.gradle.kts:22,36`).
 - [x] **Target API level 36:** `targetSdk = 36` (`android/app/build.gradle.kts:38`).
 - [x] **Minimal permissions:** The app's own manifest declares only `android.permission.INTERNET` (`android/app/src/main/AndroidManifest.xml:2`). No `CAMERA`, `LOCATION`, or `MICROPHONE`.
-- [ ] **Advertising ID permission:** `appsflyer_sdk` adds `com.google.android.gms.permission.AD_ID` to the merged manifest of every build, even with no AppsFlyer key. Either answer **Yes** to the Play Console advertising ID declaration, or remove the permission before release.
+- [x] **No advertising ID:** `appsflyer_sdk` adds `com.google.android.gms.permission.AD_ID`, and the release manifest removes it (`android/app/src/release/AndroidManifest.xml`). Debug builds keep it so AppsFlyer can be tested. Answer **No** to the Play Console advertising ID declaration. If AppsFlyer is turned on later, review this removal and the declaration.
 - [x] **Cleartext traffic disabled:** `android:usesCleartextTraffic="false"` (`android/app/src/main/AndroidManifest.xml:3`).
 - [x] **Portrait & landscape supported:** `android:screenOrientation="fullSensor"` (`android/app/src/main/AndroidManifest.xml:11`) and Flutter orientation allowlist (`lib/main.dart:18-22`).
 - [x] **Signed release AAB built & verified:** `jewelglass-arcade-app/build/app/outputs/bundle/release/app-release.aab` (`42.2 MB`, `jarsigner -verify` passed `jar verified.`).
@@ -66,6 +66,8 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 > Jewelglass Arcade is a simulated casino intended for an adult audience (18+) for entertainment purposes only. All coins, credits, and rewards are strictly virtual and have no real-world monetary value. Gameplay does not offer real-money gambling or any opportunity to win real money or physical prizes. Practice or success at social casino gaming does not imply future success at real-money gambling.
 
 ### IARC / Content Rating & Data Safety Guidance
+**Release decision (2026-12-22):** ship with AppsFlyer off. Build with `APPSFLYER_DEV_KEY` unset and use the no-key answers below.
+
 - **Simulated Gambling:** Yes (simulated slot machines using virtual credits with no cash value).
 - **Real-Money Gambling / Prizes:** No.
 - **Ads:** No third-party ad networks or gambling ads (`rewarded_ad_enabled: false`).
@@ -86,9 +88,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 > Technical Notes:
 > - The app runs fully offline from bundled assets (`catalog.json` has `entryUrl: null` and `rewarded_ad_enabled: false`).
 > - The app shows no third-party ads.
-> - [Use ONE of the two lines below. Delete the other line and this one.]
-> - AppsFlyer OFF (`APPSFLYER_DEV_KEY` unset): The AppsFlyer install attribution SDK is included but is not started in this release, so it sends no data.
-> - AppsFlyer ON (`APPSFLYER_DEV_KEY` set): The AppsFlyer SDK is included and active. It measures install attribution and receives device or install identifiers and app events. It does not receive the date of birth or virtual balance.
+> - The AppsFlyer install attribution SDK is included but is not started in this release, so it sends no data.
 
 ---
 
@@ -97,7 +97,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - **Bundle ID:** `com.jewelglass.arcade`
 - **Age Rating:** Mark **Frequent/Intense Simulated Gambling** (17+ / 18+ per regional tier).
 - **Export Compliance:** `ITSAppUsesNonExemptEncryption` is set to `false` in `Info.plist`.
-- **App Privacy (Nutrition Labels):** Depends on the release. `appsflyer_sdk` is included in every build (`pubspec.yaml:15`). The age gate and virtual balance stay on the device in both cases.
+- **App Privacy (Nutrition Labels):** Select **Data Not Collected** for this release, which ships with AppsFlyer off. `appsflyer_sdk` is included in every build (`pubspec.yaml:15`). The age gate and virtual balance stay on the device in both cases.
   - **AppsFlyer off (`APPSFLYER_DEV_KEY` unset):** **Data Not Collected**. The SDK is not started (`lib/appsflyer_service.dart`).
   - **AppsFlyer on (`APPSFLYER_DEV_KEY` set):** Do not select Data Not Collected. Declare at least Device ID and Product Interaction, and say whether they are used for tracking. Check the full list against AppsFlyer's current App Privacy guidance.
   - [ ] **App Tracking Transparency:** `Info.plist` has the usage text, but no code in `lib/` shows the permission prompt. Add the prompt before an AppsFlyer release that tracks users on iOS.
