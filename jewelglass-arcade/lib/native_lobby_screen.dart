@@ -19,7 +19,14 @@ const _card = Color(0xff180f38);
 const _goldLight = Color(0xffffeba8);
 const _gold = Color(0xfff8d278);
 const _goldMid = Color(0xffebb545);
-const _goldDark = Color(0xffc27e1c);
+
+/// Gold fill shared by the buttons and the selected tab.
+const _goldFill = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [_goldLight, _gold, _goldMid],
+  stops: [0.0, 0.45, 1.0],
+);
 
 TextStyle _inter({
   double size = 13,
@@ -656,31 +663,16 @@ class _GoldActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(compact ? 9 : 10);
+    final radius = BorderRadius.circular(compact ? 16 : 20);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [_goldLight, _goldMid, _goldDark],
-          stops: [0.0, 0.55, 1.0],
-        ),
-        border: Border.all(
-          color: const Color(0xfffff6d6).withValues(alpha: 0.72),
-          width: 1.0,
-          strokeAlign: BorderSide.strokeAlignInside,
-        ),
+        gradient: _goldFill,
         boxShadow: const [
           BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 10,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Color(0x33f8d278),
-            blurRadius: 12,
-            spreadRadius: -2,
+            color: Color(0x59000000),
+            blurRadius: 8,
+            offset: Offset(0, 3),
           ),
         ],
       ),
@@ -748,20 +740,24 @@ class _LobbyTabBar extends SliverPersistentHeaderDelegate {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: const Color(0xff160d36),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _gold.withValues(alpha: 0.35)),
+          color: const Color(0xff1a1140),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: _gold.withValues(alpha: 0.22)),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final tab in tabs)
-              Expanded(
-                // Longer labels get more room, so all use the same text size.
-                flex: tab.label.length.clamp(9, 12),
-                child: _tabButton(tab),
-              ),
-          ],
+        // The gap keeps the gold fill inside the frame.
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final tab in tabs)
+                Expanded(
+                  // Longer labels get more room, so all use the same text size.
+                  flex: tab.label.length.clamp(9, 12),
+                  child: _tabButton(tab),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -769,24 +765,17 @@ class _LobbyTabBar extends SliverPersistentHeaderDelegate {
 
   Widget _tabButton(_LobbyTab tab) {
     final active = tab == selected;
-    final radius = BorderRadius.circular(11);
+    final radius = BorderRadius.circular(20);
     return Semantics(
       button: true,
       selected: active,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            gradient: active
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [_goldLight, _goldMid, _goldDark],
-                    stops: [0.0, 0.55, 1.0],
-                  )
-                : null,
-          ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: active ? _goldFill : null,
+        ),
+        child: Material(
+          color: Colors.transparent,
           child: InkWell(
             borderRadius: radius,
             onTap: active ? null : () => onSelect(tab),
@@ -799,7 +788,7 @@ class _LobbyTabBar extends SliverPersistentHeaderDelegate {
                     tab.label,
                     style: _inter(
                       size: 13,
-                      weight: active ? 800 : 600,
+                      weight: active ? 700 : 600,
                       color: active ? _ink : const Color(0xffd6cfee),
                     ),
                   ),
@@ -870,8 +859,8 @@ class _HeroBannerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _FramedCard(
       radius: 16,
-      borderColor: _gold.withValues(alpha: 0.72),
-      borderWidth: 1.5,
+      borderColor: _gold.withValues(alpha: 0.42),
+      borderWidth: 1,
       backgroundColor: _surface,
       boxShadow: const [
         BoxShadow(
@@ -989,8 +978,8 @@ class _RewardsVaultTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return _FramedCard(
       radius: 14,
-      borderColor: _gold.withValues(alpha: 0.62),
-      borderWidth: 1.25,
+      borderColor: _gold.withValues(alpha: 0.32),
+      borderWidth: 1,
       boxShadow: const [
         BoxShadow(
           color: Color(0x66040310),
@@ -1082,8 +1071,8 @@ class _GridGameCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return _FramedCard(
       radius: 15,
-      borderColor: _gold.withValues(alpha: 0.50),
-      borderWidth: 1.25,
+      borderColor: _gold.withValues(alpha: 0.28),
+      borderWidth: 1,
       backgroundColor: _card,
       boxShadow: const [
         BoxShadow(
