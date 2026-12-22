@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 const _ink = Color(0xff08091b);
 const _gold = Color(0xfff8d278);
@@ -48,13 +49,29 @@ class GameSurface extends StatelessWidget {
   final String? error;
   final VoidCallback onRetry;
 
+  static Widget _webView(WebViewController c) {
+    final key = ObjectKey(c);
+    final platform = c.platform;
+    if (platform is! AndroidWebViewController) {
+      return WebViewWidget(key: key, controller: c);
+    }
+    // Hybrid composition gives steadier frames while the reels spin.
+    return WebViewWidget.fromPlatformCreationParams(
+      key: key,
+      params: AndroidWebViewWidgetCreationParams(
+        controller: platform,
+        displayWithHybridComposition: true,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
         if (controller case final c?)
-          WebViewWidget(key: ObjectKey(c), controller: c),
+          _webView(c),
         if (loading)
           const ColoredBox(
             color: _ink,
