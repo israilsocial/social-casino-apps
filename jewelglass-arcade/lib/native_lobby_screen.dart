@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -87,14 +88,23 @@ FontWeight _weightFromAxis(double wght) {
   return FontWeight.w400;
 }
 
+enum _LobbyTab {
+  featured('Featured'),
+  recommended('Recommended'),
+  all('All Games');
+
+  const _LobbyTab(this.label);
+  final String label;
+}
+
 /// Root mobile shell for Jewelglass Arcade:
 /// 1. Starts loading `app-data/catalog.json` (remote `catalogUrl` or bundled fallback)
 ///    concurrently with `AppsFlyerService.instance.waitForConversionData()` (~9s max).
 /// 2. Displays the mandatory 18+ Age Gate & Daily Welcome Spin Wheel while those
 ///    background tasks complete. A player who finished both today goes straight to
 ///    the native lobby while the shared WebView loads behind it.
-/// 3. Renders the Native Flutter Lobby (Hero Banner, Featured Games, Recommended
-///    Games, All Games, Rewards Vault, and 18+ disclosures) directly from `CatalogData`,
+/// 3. Renders the Native Flutter Lobby (Hero Banner, Rewards Vault, Featured /
+///    Recommended / All Games tabs, and 18+ disclosures) directly from `CatalogData`,
 ///    opening bundled games in the shared `BundledGameHost` WebView and approved
 ///    remote games in `GameWebViewScreen`.
 class NativeLobbyShell extends StatefulWidget {
@@ -111,6 +121,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
   Uri? _remoteBase;
   bool _booting = true;
   BundledGameHost? _host;
+  _LobbyTab _tab = _LobbyTab.featured;
   bool _refreshing = false;
   String? _bootError;
 
@@ -389,9 +400,16 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
 
   Widget _buildLobby(BuildContext context) {
     final catalog = _catalog!;
-    final featured = catalog.featuredGames;
-    final recommended = catalog.recommendedGames;
-    final allGames = catalog.allGames;
+    final tabs = {
+      if (catalog.featuredGames.isNotEmpty)
+        _LobbyTab.featured: catalog.featuredGames,
+      if (catalog.recommendedGames.isNotEmpty)
+        _LobbyTab.recommended: catalog.recommendedGames,
+      _LobbyTab.all: catalog.allGames,
+    };
+    // A catalog refresh can empty the selected list.
+    final selected = tabs.containsKey(_tab) ? _tab : tabs.keys.first;
+    final games = tabs[selected]!;
 
     return Scaffold(
       backgroundColor: _ink,
@@ -475,68 +493,22 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
                 ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: _RewardsVaultTile(
                     onTap: () => _openBundledPage('#rewards'),
                   ),
                 ),
               ),
-              if (featured.isNotEmpty) ...[
-                const SliverToBoxAdapter(
-                  child: _SectionHeading(title: 'Featured Games'),
-                ),
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: 178,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: featured.length,
-                      separatorBuilder: (ctx, idx) => const SizedBox(width: 12),
-                      itemBuilder: (ctx, idx) => _SliderGameCard(
-                        game: featured[idx],
-                        remoteBase: _remoteBase,
-                        onTap: () => _openGame(featured[idx]),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-              if (recommended.isNotEmpty) ...[
-                const SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.only(top: 22),
-                    child: _SectionHeading(title: 'Recommended For You'),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: SizedBox(
-                    height: 178,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: recommended.length,
-                      separatorBuilder: (ctx, idx) => const SizedBox(width: 12),
-                      itemBuilder: (ctx, idx) => _SliderGameCard(
-                        game: recommended[idx],
-                        remoteBase: _remoteBase,
-                        onTap: () => _openGame(recommended[idx]),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 24),
-                  child: _SectionHeading(
-                    title: 'All Games',
-                    badge: '${allGames.length} Titles',
-                  ),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _LobbyTabBar(
+                  tabs: tabs.keys.toList(),
+                  selected: selected,
+                  onSelect: (tab) => setState(() => _tab = tab),
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -546,11 +518,11 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
                   ),
                   delegate: SliverChildBuilderDelegate(
                     (ctx, idx) => _GridGameCard(
-                      game: allGames[idx],
+                      game: games[idx],
                       remoteBase: _remoteBase,
-                      onTap: () => _openGame(allGames[idx]),
+                      onTap: () => _openGame(games[idx]),
                     ),
-                    childCount: allGames.length,
+                    childCount: games.length,
                   ),
                 ),
               ),
@@ -748,63 +720,94 @@ class _GoldActionButton extends StatelessWidget {
   }
 }
 
-class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({required this.title, this.badge});
-  final String title;
-  final String? badge;
+/// Game list tabs. They stay visible at the top while the games scroll.
+class _LobbyTabBar extends SliverPersistentHeaderDelegate {
+  const _LobbyTabBar({
+    required this.tabs,
+    required this.selected,
+    required this.onSelect,
+  });
+
+  final List<_LobbyTab> tabs;
+  final _LobbyTab selected;
+  final ValueChanged<_LobbyTab> onSelect;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Row(
-        children: [
-          Container(
-            width: 3.5,
-            height: 16,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(2),
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [_goldLight, _goldDark],
+  double get minExtent => 64;
+  @override
+  double get maxExtent => 64;
+
+  @override
+  bool shouldRebuild(_LobbyTabBar old) =>
+      old.selected != selected || !listEquals(old.tabs, tabs);
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlaps) {
+    return Container(
+      color: _ink,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xff160d36),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: _gold.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final tab in tabs)
+              Expanded(
+                // Longer labels get more room, so all use the same text size.
+                flex: tab.label.length.clamp(9, 12),
+                child: _tabButton(tab),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tabButton(_LobbyTab tab) {
+    final active = tab == selected;
+    final radius = BorderRadius.circular(11);
+    return Semantics(
+      button: true,
+      selected: active,
+      child: Material(
+        color: Colors.transparent,
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            gradient: active
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [_goldLight, _goldMid, _goldDark],
+                    stops: [0.0, 0.55, 1.0],
+                  )
+                : null,
+          ),
+          child: InkWell(
+            borderRadius: radius,
+            onTap: active ? null : () => onSelect(tab),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tab.label,
+                    style: _inter(
+                      size: 13,
+                      weight: active ? 800 : 600,
+                      color: active ? _ink : const Color(0xffd6cfee),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Text(
-              title,
-              style: _cinzel(
-                size: 16,
-                weight: 700,
-                color: _goldLight,
-                letterSpacing: 0.45,
-              ),
-            ),
-          ),
-          if (badge case final text?)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: const Color(0xff1c1240),
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: _gold.withValues(alpha: 0.35),
-                  width: 1,
-                ),
-              ),
-              child: Text(
-                text,
-                style: _inter(
-                  size: 11,
-                  weight: 600,
-                  color: _gold,
-                  letterSpacing: 0.2,
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }
@@ -1057,78 +1060,6 @@ class _RewardsVaultTile extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             _GoldActionButton(label: 'Open', compact: true, onTap: onTap),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SliderGameCard extends StatelessWidget {
-  const _SliderGameCard({
-    required this.game,
-    required this.remoteBase,
-    required this.onTap,
-  });
-
-  final CatalogGame game;
-  final Uri? remoteBase;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 136,
-      child: _FramedCard(
-        radius: 14,
-        borderColor: _gold.withValues(alpha: 0.52),
-        borderWidth: 1.25,
-        backgroundColor: _card,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x66040310),
-            blurRadius: 10,
-            offset: Offset(0, 5),
-          ),
-        ],
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  _CatalogArt(rawPath: game.icon, remoteBase: remoteBase),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [Color(0xaa180f38), Colors.transparent],
-                        stops: [0.0, 0.35],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              color: _card,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
-              child: Text(
-                game.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: _inter(
-                  size: 12.5,
-                  weight: 700,
-                  color: const Color(0xfffaf6ff),
-                  letterSpacing: 0.1,
-                ),
-              ),
-            ),
           ],
         ),
       ),

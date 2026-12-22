@@ -1,7 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jewelglass_arcade/bundled_game_host.dart';
 import 'package:jewelglass_arcade/game_location.dart';
+import 'package:jewelglass_arcade/native_lobby_screen.dart';
 import 'package:jewelglass_arcade/welcome_status.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
@@ -26,6 +27,18 @@ class _FakePlatform extends WebViewPlatform {
   PlatformNavigationDelegate createPlatformNavigationDelegate(
     PlatformNavigationDelegateCreationParams params,
   ) => _FakeDelegate(params);
+
+  @override
+  PlatformWebViewWidget createPlatformWebViewWidget(
+    PlatformWebViewWidgetCreationParams params,
+  ) => _FakeView(params);
+}
+
+class _FakeView extends PlatformWebViewWidget {
+  _FakeView(super.params) : super.implementation();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand();
 }
 
 class _FakeDelegate extends PlatformNavigationDelegate {
@@ -279,5 +292,35 @@ void main() {
     });
     expect(await WelcomeStatus.completedToday(), isFalse);
     expect(WelcomeStatus.dayKey(DateTime(2026, 1, 5)), '2026-01-05');
+  });
+
+  testWidgets('lobby shows one game list at a time in tabs', (tester) async {
+    tester.view.physicalSize = const Size(500, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    WebViewPlatform.instance = _FakePlatform();
+    SharedPreferences.setMockInitialValues({
+      'jewelglass.welcome_completed_day': WelcomeStatus.dayKey(DateTime.now()),
+    });
+
+    await tester.runAsync(() async {
+      await tester.pumpWidget(const MaterialApp(home: NativeLobbyShell()));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pump();
+
+    // Moonwood Patrol is in All Games but not in Featured.
+    expect(find.text('Featured'), findsOneWidget);
+    expect(find.text('Moonwood Patrol'), findsNothing);
+
+    await tester.tap(find.text('All Games'));
+    await tester.pump();
+    expect(find.text('Moonwood Patrol'), findsOneWidget);
+
+    await tester.tap(find.text('Featured'));
+    await tester.pump();
+    expect(find.text('Moonwood Patrol'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 20));
   });
 }
