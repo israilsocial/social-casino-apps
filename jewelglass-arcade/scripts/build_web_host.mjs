@@ -6,7 +6,7 @@
  *     _headers
  *     index.html
  *     lobby/         (HTML5 lobby, Welcome Wheel, Rewards, engines, assets)
- *     games/<slug>/  (10 individual game entry folders)
+ *     games/<slug>/  (14 individual game entry folders)
  *
  * Usage:
  *   node jewelglass-arcade/scripts/build_web_host.mjs
@@ -37,6 +37,10 @@ const GAME_SLUGS = [
   'storm-loom',
   'moonwood-patrol',
   'sunstone-sands',
+  'cloverlight-glen',
+  'emberleaf-temple',
+  'honeypot-row',
+  'starlit-grimoire',
 ];
 
 function copyDir(src, dst) {
@@ -77,7 +81,7 @@ for (const f of coreFiles) {
 }
 copyDir(path.join(SRC_GAME, 'assets'), path.join(OUT_LOBBY, 'assets'));
 
-// 2. Generate 10 individual game entry folders under web-host/games/<slug>/
+// 2. Generate 14 individual game entry folders under web-host/games/<slug>/
 const baseCatalog = JSON.parse(fs.readFileSync(SRC_CATALOG, 'utf8'));
 const hostedGames = (baseCatalog.all_games || []).map((g, i) => {
   const slug = GAME_SLUGS[i] || `game-${i + 1}`;
@@ -110,7 +114,7 @@ const hostedCatalog = {
     game_name: baseCatalog.banner?.game_name || hostedGames[0]?.name || 'Prism Stacks',
   },
   featured_games: Array.isArray(baseCatalog.featured_games) ? baseCatalog.featured_games : [1, 2, 3, 4],
-  recommended_games: Array.isArray(baseCatalog.recommended_games) ? baseCatalog.recommended_games : [10, 2, 3, 4, 5, 6, 7, 8, 9, 1],
+  recommended_games: Array.isArray(baseCatalog.recommended_games) ? baseCatalog.recommended_games : [10, 11, 12, 13, 14, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   all_games: hostedGames,
 };
 const OUT_APP_DATA = path.join(OUT_ROOT, 'app-data');

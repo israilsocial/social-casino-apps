@@ -1,5 +1,5 @@
 "use strict";
-// Unified 10-game math engine, per-game visual effects, and per-game Web Audio synthesizer
+// Unified 14-game math engine, per-game visual effects, and per-game Web Audio synthesizer
 // for Jewelglass Arcade. Loaded before game.js; also importable in Node for deterministic QA.
 (function (root) {
   function rowsToCells(rowsArr, cols) {
@@ -315,6 +315,90 @@
       instructions: "Match 3, 4 or 5 identical symbols across 10 fixed paylines on a 5x3 temple board. Lines pay from left to right and from right to left.",
       theme: { glow: "#ffb938", accent: "#2fd8cf", spark: "#ffe39a", particle: "spark" },
       audio: { wave: "triangle", scale: [293.66, 311.13, 369.99, 392.0, 440.0, 466.16, 523.25, 587.33] },
+    },
+    {
+      id: 10,
+      name: "Cloverlight Glen",
+      cols: 5,
+      rows: 4,
+      rule: "cluster_cascade",
+      minCluster: 4,
+      wildProb: 0.016,
+      weights: [22, 19, 16, 12, 8.5, 6.5, 5, 4, 3.2, 2.5, 1.9, 1.4],
+      paysCluster5: [1.20, 1.48, 1.82, 2.32, 3.00, 3.80, 4.90, 6.30, 8.15, 10.7, 14.1, 19.4],
+      extraCellFactor: 0.45,
+      cascadeMults: [1, 1.5, 2, 3],
+      freeSpinMult: 1.5,
+      names: [
+        "Clover J", "Clover Q", "Clover K", "Clover A", "Silver Horseshoe", "Toadstool", "Ladybird", "Clover Coin",
+        "Golden Harp", "Green Top Hat", "Rainbow", "Emerald Crown", "Golden Clover Wild", "Dewdrop Scatter", "Glen Chest", "Glen Timer"
+      ],
+      tagline: "5x4 woodland clusters that cascade",
+      instructions: "Connect 4 or more identical symbols horizontally or vertically on a 5x4 board to score a cluster. Winning clusters cascade out and refill up to 4 drops with rising multipliers up to 3x.",
+      theme: { glow: "#6fe05a", accent: "#ffe27a", spark: "#d4ff9c", particle: "petal" },
+      audio: { wave: "triangle", scale: [392.0, 440.0, 493.88, 587.33, 659.25, 698.46, 783.99, 880.0] },
+    },
+    {
+      id: 11,
+      name: "Emberleaf Temple",
+      cols: 5,
+      rows: 4,
+      rule: "ways_1024",
+      wildProb: 0.0085,
+      weights: [12, 11.5, 11, 10.5, 9.5, 9, 8, 7.5, 6.5, 5.5, 5, 4],
+      paysWay3: [0.31, 0.36, 0.45, 0.54, 0.68, 0.82, 1.02, 1.28, 1.68, 2.20, 2.98, 4.40],
+      payScale4: 2.4,
+      payScale5: 6.0,
+      freeSpinMult: 1.4,
+      names: [
+        "Ember J", "Ember Q", "Ember K", "Ember A", "Carved Drum", "Flame Flower", "Jade Frog", "Feather Fan",
+        "Stone Guardian", "Jaguar", "Fire Bowl", "Golden Idol", "Living Flame Wild", "Fire Opal Scatter", "Stone Chest", "Ember Timer"
+      ],
+      tagline: "5x4 jungle temple with 1,024 ways to win",
+      instructions: "Match any symbol on 3, 4 or 5 consecutive reels starting from the left on a 5x4 board (1,024 ways). Multiple matches on the same reel multiply the number of winning ways.",
+      theme: { glow: "#ff8a2b", accent: "#5fe08a", spark: "#ffd27a", particle: "ember" },
+      audio: { wave: "triangle", scale: [220.0, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33] },
+    },
+    {
+      id: 12,
+      name: "Honeypot Row",
+      cols: 5,
+      rows: 3,
+      rule: "columns_mult",
+      wildProb: 0.044,
+      weights: [31, 25, 16, 9, 5.0, 3.8, 3.0, 2.2, 1.8, 1.4, 1.0, 0.8],
+      paysCol: [1.90, 2.32, 3.02, 3.98, 5.38, 7.10, 9.26, 12.1, 15.9, 21.0, 28.0, 38.7],
+      wildColPay: 40.5,
+      freeSpinMult: 1.5,
+      names: [
+        "Honey J", "Honey Q", "Honey K", "Honey A", "Honeycomb", "Meadow Flower", "Honey Dipper", "Busy Bee",
+        "Clay Honeypot", "Blue Honeypot", "Golden Honeypot", "Queen Bee", "Sun Honey Wild", "Amber Scatter", "Keeper's Chest", "Honey Timer"
+      ],
+      tagline: "5x3 honey pots with multiplying columns",
+      instructions: "Match all 3 symbols vertically in any of the 5 columns on a 5x3 board. When 2 or more columns match on the same spin, every matching column payout multiplies by the total number of matching columns.",
+      theme: { glow: "#ffbe3a", accent: "#c78bff", spark: "#ffe9a0", particle: "spark" },
+      audio: { wave: "sine", scale: [349.23, 392.0, 440.0, 523.25, 587.33, 659.25, 698.46, 783.99] },
+    },
+    {
+      id: 13,
+      name: "Starlit Grimoire",
+      cols: 5,
+      rows: 4,
+      rule: "scatter_anywhere",
+      minCount: 6,
+      wildProb: 0.0095,
+      weights: [19, 17, 14.5, 12, 9, 7, 6, 4.8, 3.8, 3.0, 2.3, 1.6],
+      pays6: [1.68, 2.00, 2.48, 3.12, 4.00, 5.12, 6.55, 8.32, 10.7, 14.0, 18.4, 25.6],
+      extraSymbolFactor: 0.45,
+      freeSpinMult: 1.5,
+      names: [
+        "Rune J", "Rune Q", "Rune K", "Rune A", "Study Candle", "Star Potion", "Quill and Ink", "Crystal Ball",
+        "Moon Key", "Wizard Hat", "Star Wand", "The Grimoire", "Comet Star Wild", "Amethyst Scatter", "Spell Chest", "Star Timer"
+      ],
+      tagline: "5x4 spell board that pays anywhere",
+      instructions: "Land 6 or more of the same symbol anywhere on the 5x4 board to pay. Each additional matching symbol boosts the payout. Comet Star Wilds join any group of 3 or more matching symbols.",
+      theme: { glow: "#b27bff", accent: "#ffe08a", spark: "#ead2ff", particle: "stardust" },
+      audio: { wave: "sine", scale: [329.63, 369.99, 392.0, 493.88, 523.25, 587.33, 659.25, 739.99] },
     },
   ];
 
@@ -1044,6 +1128,14 @@
     { bpm: 92, root: 50, lead: "bell", beat: "brush", chords: [[0, "m"], [8, "M7"], [5, "m7"], [0, "m"], [3, "M7"], [10, "M"], [8, "M7"], [7, "s"]], arp: [0, null, 2, 3, null, 4, 3, null], tune: [4, null, null, null, 3, null, 5, null, 4, null, null, 2, null, null, null, null] },
     // Sunstone Sands: desert caravan
     { bpm: 100, root: 50, lead: "flute", beat: "clock", chords: [[0, "M"], [1, "M"], [0, "M"], [10, "m"], [0, "M"], [1, "M"], [10, "m"], [0, "M"]], arp: [0, null, 2, 3, 2, null, 1, 2], tune: [4, null, 5, 4, 3, null, null, 4, 3, 2, 3, null, 2, null, null, null] },
+    // Cloverlight Glen: light woodland jig
+    { bpm: 116, root: 43, lead: "flute", beat: "soft", chords: [[0, "M"], [0, "M"], [5, "M"], [7, "M"], [0, "M"], [9, "m"], [5, "M"], [7, "M"]], arp: [0, 2, 3, 0, 2, 3, 4, 2], tune: [3, 4, 5, 4, 3, null, 2, 3, 4, null, 3, 2, 3, null, null, null] },
+    // Emberleaf Temple: jungle drums
+    { bpm: 104, root: 45, lead: "pluck", beat: "drive", chords: [[0, "m"], [3, "M"], [0, "m"], [10, "M"], [0, "m"], [5, "m"], [3, "M"], [10, "M"]], arp: [0, 2, null, 3, 0, null, 2, 3], tune: [3, null, 3, 4, null, 3, null, 2, 3, null, 1, null, 2, null, null, null] },
+    // Honeypot Row: easy sunny swing
+    { bpm: 112, root: 41, lead: "pluck", beat: "swing", chords: [[0, "M"], [9, "m7"], [2, "m7"], [7, "D7"], [0, "M"], [5, "M"], [7, "D7"], [0, "M"]], arp: [null, 2, null, 3, null, 1, null, 2], tune: [3, null, 4, 3, 2, null, 3, null, 4, null, 5, null, 3, null, null, null] },
+    // Starlit Grimoire: curious and magical
+    { bpm: 94, root: 52, lead: "bell", beat: "brush", chords: [[0, "m"], [5, "M"], [0, "m"], [8, "M7"], [3, "M"], [5, "M"], [8, "M7"], [10, "s"]], arp: [0, 2, 4, 2, 3, 2, 4, 1], tune: [5, null, null, 4, 3, null, 4, null, 5, null, 3, null, null, null, 2, null] },
   ];
   const MUSIC_BARS = 16;
   const MUSIC_TAIL = 2;

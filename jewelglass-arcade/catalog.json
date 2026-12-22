@@ -11,8 +11,8 @@
     "banner_url": "index.html#game",
     "game_name": "Prism Stacks"
   },
-  "featured_games": [10, 1, 2, 3],
-  "recommended_games": [10, 2, 3, 4, 5, 6, 7, 8, 9, 1],
+  "featured_games": [10, 11, 12, 13, 14, 1],
+  "recommended_games": [10, 11, 12, 13, 14, 1, 2, 3, 4, 5, 6, 7, 8, 9],
   "all_games": [
     {
       "game_id": 1,
@@ -123,6 +123,50 @@
       "icon": "assets/jewelglass-cover-9.webp",
       "other_images": "assets/jewelglass-cover-9.webp",
       "description": "5x3 desert temple slot with 10 paylines that pay in both directions."
+    },
+    {
+      "game_id": 11,
+      "titles": "",
+      "content": "",
+      "game_data": "",
+      "name": "Cloverlight Glen",
+      "url": "index.html#game-10",
+      "icon": "assets/jewelglass-cover-10.webp",
+      "other_images": "assets/jewelglass-cover-10.webp",
+      "description": "5x4 lucky woodland slot with cluster pays and cascading refills up to 3x."
+    },
+    {
+      "game_id": 12,
+      "titles": "",
+      "content": "",
+      "game_data": "",
+      "name": "Emberleaf Temple",
+      "url": "index.html#game-11",
+      "icon": "assets/jewelglass-cover-11.webp",
+      "other_images": "assets/jewelglass-cover-11.webp",
+      "description": "5x4 jungle temple slot with 1,024 left-to-right ways to win."
+    },
+    {
+      "game_id": 13,
+      "titles": "",
+      "content": "",
+      "game_data": "",
+      "name": "Honeypot Row",
+      "url": "index.html#game-12",
+      "icon": "assets/jewelglass-cover-12.webp",
+      "other_images": "assets/jewelglass-cover-12.webp",
+      "description": "5x3 honey pot slot where matching columns multiply each other."
+    },
+    {
+      "game_id": 14,
+      "titles": "",
+      "content": "",
+      "game_data": "",
+      "name": "Starlit Grimoire",
+      "url": "index.html#game-13",
+      "icon": "assets/jewelglass-cover-13.webp",
+      "other_images": "assets/jewelglass-cover-13.webp",
+      "description": "5x4 wizard's study slot paying anywhere for 6 or more matching symbols."
     }
   ]
 }

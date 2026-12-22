@@ -30,7 +30,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - [x] **Strict origin allowlist & path-traversal guard:** Enforced by `lib/game_location.dart` and verified by `flutter test` (`11/11` passed).
 - [x] **Offline bundled default & ads disabled:** `entryUrl: null` and `rewarded_ad_enabled: false` (`catalog.json:2,5`).
 - [x] **18+ age gate & virtual-credits-only disclosures:** Verified on launch (`emulator-launch.png`) and footer across all views.
-- [x] **Genuine RNG & RTP in target band:** `node scripts/simulate_slots.mjs` passed 10/10 games at 1,000,000 paid spins/game (`94.60%` to `96.87%` RTP).
+- [x] **Genuine RNG & RTP in target band:** `node scripts/simulate_slots.mjs` passed 14/14 games at 1,000,000 paid spins/game at bet 10 (`94.24%` to `96.87%` RTP).
 - [x] **Clean branding (0 legacy references):** `0` hits for `mirage` across `lib/`, `assets/game/*.js`, `index.html`, and `catalog.json`; 144/144 unique symbol assets and 9/9 unique covers.
 
 ### Human / Store Console Actions Remaining Before Publish
@@ -83,7 +83,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 > 1. Launch the app and complete the on-device 18+ Date of Birth age verification gate (e.g., enter 01/01/1990 and tap "Verify age"). The date is verified locally on-device and never transmitted.
 > 2. Spin the Welcome Reward wheel (or tap "Skip") to enter the lobby.
 > 3. Optionally claim the once-a-day Daily Gold Chest and Daily Login virtual credit pop-ups.
-> 4. Tap any of the 10 games (e.g., Prism Stacks) to play in portrait or landscape orientation. Tap "Reset Balance" at any time to replenish virtual credits if needed.
+> 4. Tap any of the 14 games (e.g., Prism Stacks) to play in portrait or landscape orientation. Tap "Reset Balance" at any time to replenish virtual credits if needed.
 >
 > Technical Notes:
 > - The app runs fully offline from bundled assets (`catalog.json` has `entryUrl: null` and `rewarded_ad_enabled: false`).
@@ -102,7 +102,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
   - **AppsFlyer on (`APPSFLYER_DEV_KEY` set):** Do not select Data Not Collected. Declare at least Device ID and Product Interaction, and say whether they are used for tracking. Check the full list against AppsFlyer's current App Privacy guidance.
   - [ ] **App Tracking Transparency:** `Info.plist` has the usage text, but no code in `lib/` shows the permission prompt. Add the prompt before an AppsFlyer release that tracks users on iOS.
 - **Guideline 5.3 (Gaming & Gambling) & 4.2 (Minimum Functionality) Notes:**
-  - All 10 games are original, self-contained HTML5 Canvas + Web Audio slot engines bundled locally with native Flutter shell integration (native haptics bridge `JGHaptics`, native orientation handling, native lifecycle audio pause/resume, offline-first asset bundle).
+  - All 14 games are original, self-contained HTML5 Canvas + Web Audio slot engines bundled locally with native Flutter shell integration (native haptics bridge `JGHaptics`, native orientation handling, native lifecycle audio pause/resume, offline-first asset bundle).
   - No remote executable code is downloaded; no real-money links or external gambling promotions exist anywhere in the app.
 
 ### App Store Reviewer Notes (Copy-Paste)
