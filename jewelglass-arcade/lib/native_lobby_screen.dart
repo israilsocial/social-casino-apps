@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'appsflyer_service.dart';
+import 'bundled_game_host.dart';
 import 'catalog_model.dart';
 import 'game_location.dart';
 import 'game_webview_screen.dart';
 import 'remote_catalog_stub.dart'
     if (dart.library.io) 'remote_catalog.dart';
+import 'welcome_status.dart';
 
 const _ink = Color(0xff08091b);
 const _surface = Color(0xff140c30);
@@ -89,10 +91,12 @@ FontWeight _weightFromAxis(double wght) {
 /// 1. Starts loading `app-data/catalog.json` (remote `catalogUrl` or bundled fallback)
 ///    concurrently with `AppsFlyerService.instance.waitForConversionData()` (~9s max).
 /// 2. Displays the mandatory 18+ Age Gate & Daily Welcome Spin Wheel while those
-///    background tasks complete so players are never stuck on an empty spinner.
+///    background tasks complete. A player who finished both today goes straight to
+///    the native lobby while the shared WebView loads behind it.
 /// 3. Renders the Native Flutter Lobby (Hero Banner, Featured Games, Recommended
 ///    Games, All Games, Rewards Vault, and 18+ disclosures) directly from `CatalogData`,
-///    opening any selected game in `GameWebViewScreen`.
+///    opening bundled games in the shared `BundledGameHost` WebView and approved
+///    remote games in `GameWebViewScreen`.
 class NativeLobbyShell extends StatefulWidget {
   const NativeLobbyShell({super.key});
 
@@ -106,7 +110,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
   String? _rawCatalogJson;
   Uri? _remoteBase;
   bool _booting = true;
-  bool _showWelcomeGate = true;
+  BundledGameHost? _host;
   bool _refreshing = false;
   String? _bootError;
 
@@ -116,12 +120,21 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
     unawaited(_bootstrap());
   }
 
+  @override
+  void dispose() {
+    _host?.dispose();
+    super.dispose();
+  }
+
   Future<void> _bootstrap() async {
     try {
       const entryOverride = String.fromEnvironment('GAME_URL');
       const catalogOverride = String.fromEnvironment('CATALOG_URL');
 
-      final bundledRaw = await rootBundle.loadString(GameLocation.configAsset);
+      final (bundledRaw, welcomeDone) = await (
+        rootBundle.loadString(GameLocation.configAsset),
+        WelcomeStatus.completedToday(),
+      ).wait;
       final baseLocation = GameLocation.fromJson(bundledRaw);
       final catalogUri = catalogOverride.isEmpty
           ? baseLocation.catalogRemote
@@ -134,12 +147,25 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
       final remoteBase = _deriveRemoteBase(location);
 
       if (!mounted) return;
+      final host = BundledGameHost(
+        location: location,
+        catalogJson: bundledRaw,
+        showWelcome: !welcomeDone,
+        onWelcomeComplete: _onWelcomeComplete,
+        onWelcomeRequired: () => unawaited(WelcomeStatus.clear()),
+      );
       setState(() {
+        _host = host;
         _location = location;
         _rawCatalogJson = bundledRaw;
         _catalog = bundledCatalog;
         _remoteBase = remoteBase;
         _booting = false;
+      });
+
+      // Paint the first frame before the WebView starts.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(host.load());
       });
 
       // Run remote catalog JSON fetch + AppsFlyer ~9s conversion wait concurrently
@@ -151,6 +177,13 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
         _bootError = 'Could not read catalog.json configuration.';
         _booting = false;
       });
+    }
+  }
+
+  void _onWelcomeComplete({required bool played}) {
+    unawaited(WelcomeStatus.markCompleted());
+    if (played) {
+      unawaited(AppsFlyerService.instance.logEvent('welcome_wheel_completed'));
     }
   }
 
@@ -170,6 +203,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
       if (parsed.allGames.isEmpty) return;
       setState(() {
         _rawCatalogJson = remoteBody;
+        _host?.catalogJson = remoteBody;
         _catalog = parsed;
         _remoteBase = remoteBase;
       });
@@ -203,6 +237,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
         if (parsed.allGames.isNotEmpty) {
           setState(() {
             _rawCatalogJson = body;
+            _host?.catalogJson = body;
             _catalog = parsed;
           });
         }
@@ -231,16 +266,22 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
     final permittedRemote =
         remote != null && _location.permits(remote.toString()) ? remote : null;
 
+    if (permittedRemote == null) {
+      unawaited(
+        _host?.open(
+          target.bundledHash ??
+              (game.gameId <= 1 ? '#game' : '#game-${game.gameId - 1}'),
+        ),
+      );
+      return;
+    }
+
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => GameWebViewScreen(
           title: game.name,
           location: _location,
           remoteUrl: permittedRemote,
-          initialHash: permittedRemote == null
-              ? (target.bundledHash ??
-                  (game.gameId <= 1 ? '#game' : '#game-${game.gameId - 1}'))
-              : null,
           catalogJson: _rawCatalogJson,
         ),
       ),
@@ -275,18 +316,9 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
     );
   }
 
-  void _openBundledPage(String title, String hash) {
+  void _openBundledPage(String hash) {
     unawaited(HapticFeedback.selectionClick());
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => GameWebViewScreen(
-          title: title,
-          location: _location,
-          initialHash: hash,
-          catalogJson: _rawCatalogJson,
-        ),
-      ),
-    );
+    unawaited(_host?.open(hash));
   }
 
   @override
@@ -332,19 +364,30 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
       );
     }
 
-    if (_showWelcomeGate) {
-      return GameWebViewScreen(
-        title: 'Welcome Reward',
-        location: _location,
-        catalogJson: _rawCatalogJson,
-        isWelcomeMode: true,
-        onWelcomeComplete: () {
-          if (!mounted) return;
-          setState(() => _showWelcomeGate = false);
+    final host = _host!;
+    final lobby = _buildLobby(context);
+    return ListenableBuilder(
+      listenable: host,
+      builder: (context, _) => PopScope(
+        canPop: !host.gameOpen,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) unawaited(host.close());
         },
-      );
-    }
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Offstage(offstage: host.visible, child: lobby),
+            Offstage(
+              offstage: !host.visible,
+              child: BundledGameView(host: host),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
+  Widget _buildLobby(BuildContext context) {
     final catalog = _catalog!;
     final featured = catalog.featuredGames;
     final recommended = catalog.recommendedGames;
@@ -390,7 +433,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
           _HeaderIconChip(
             tooltip: 'Rewards Vault',
             icon: Icons.card_giftcard_rounded,
-            onTap: () => _openBundledPage('Rewards Vault', '#rewards'),
+            onTap: () => _openBundledPage('#rewards'),
           ),
           if (_location.catalogRemote != null) ...[
             const SizedBox(width: 8),
@@ -434,7 +477,7 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
                   child: _RewardsVaultTile(
-                    onTap: () => _openBundledPage('Rewards Vault', '#rewards'),
+                    onTap: () => _openBundledPage('#rewards'),
                   ),
                 ),
               ),
@@ -513,10 +556,9 @@ class _NativeLobbyShellState extends State<NativeLobbyShell> {
               ),
               SliverToBoxAdapter(
                 child: _ComplianceFooter(
-                  onPrivacy: () =>
-                      _openBundledPage('Privacy Policy', '#privacy'),
+                  onPrivacy: () => _openBundledPage('#privacy'),
                   onResponsible: () =>
-                      _openBundledPage('Responsible Play', '#responsible-play'),
+                      _openBundledPage('#responsible-play'),
                 ),
               ),
             ],
