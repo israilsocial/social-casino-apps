@@ -27,7 +27,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - [x] **Zero third-party tracking/analytics SDKs shipped:** `pubspec.yaml:9-15` includes only `flutter`, `webview_flutter`, `audioplayers`, and `web` (no Firebase, AppsFlyer, Facebook SDK, or Sentry).
 - [x] **WebView permissions auto-denied:** `onPermissionRequest: (request) => unawaited(request.deny())` (`lib/main.dart:106`).
 - [x] **Strict origin allowlist & path-traversal guard:** Enforced by `lib/game_location.dart` and verified by `flutter test` (`11/11` passed).
-- [x] **Offline bundled default & ads disabled:** `entryUrl: null` and `rewarded_ad_enabled: false` (`assets/game/catalog.json:2,5`).
+- [x] **Offline bundled default & ads disabled:** `entryUrl: null` and `rewarded_ad_enabled: false` (`catalog.json:2,5`).
 - [x] **18+ age gate & virtual-credits-only disclosures:** Verified on launch (`emulator-launch.png`) and footer across all views.
 - [x] **Genuine RNG & RTP in target band:** `node scripts/simulate_slots.mjs` passed 9/9 games at 1,000,000 paid spins/game (`94.60%` to `96.87%` RTP).
 - [x] **Clean branding (0 legacy references):** `0` hits for `mirage` across `lib/`, `assets/game/*.js`, `index.html`, and `catalog.json`; 144/144 unique symbol assets and 9/9 unique covers.

@@ -6,7 +6,7 @@ class GameLocation {
   const GameLocation(this.remote);
 
   static const asset = 'assets/game/index.html';
-  static const configAsset = 'assets/game/catalog.json';
+  static const configAsset = 'catalog.json';
   final Uri? remote;
 
   factory GameLocation.fromJson(

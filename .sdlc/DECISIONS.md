@@ -8,7 +8,7 @@ Do not copy policy text here; link it so there is one source of truth.
 | Google Play and App Store compliance checklist (legacy Set A reference) | `STORE_COMPLIANCE_CHECKLIST.md` |
 | Jewelglass Arcade store-submission checklist and reviewer notes | `docs/JEWELGLASS_STORE_SUBMISSION.md` |
 | Task prompt template | `TASK_PROMPT_TEMPLATE.md` |
-| Unified game catalog and disabled-by-default A/B rewards config | `jewelglass-arcade/assets/game/catalog.json` |
+| Unified game catalog and disabled-by-default A/B rewards config | `jewelglass-arcade/catalog.json` |
 | Flutter WebView origin allowlist and path validation | `jewelglass-arcade/lib/game_location.dart`, `jewelglass-arcade/test/game_location_test.dart` |
 | Slot RTP verification harness (1,000,000 spins/game) | `jewelglass-arcade/scripts/simulate_slots.mjs` |
 | Risk rules and required local checks | `.sdlc/guards.json` |

@@ -12,7 +12,7 @@
         "AGENTS.md",
         "STORE_COMPLIANCE_CHECKLIST.md",
         "jewelglass-arcade/lib/game_location.dart",
-        "jewelglass-arcade/assets/game/catalog.json",
+        "jewelglass-arcade/catalog.json",
         "jewelglass-arcade/android/app/src/main/AndroidManifest.xml",
         "jewelglass-arcade/ios/Runner/Info.plist"
     ],
@@ -37,7 +37,7 @@
         {"glob": "jewelglass-arcade/android/key.properties", "level": "HIGH"},
         {"glob": "jewelglass-arcade/ios/Runner/Info.plist", "level": "HIGH"},
         {"glob": "jewelglass-arcade/assets/game/engine-v2.js", "level": "HIGH"},
-        {"glob": "jewelglass-arcade/assets/game/catalog.json", "level": "HIGH"},
+        {"glob": "jewelglass-arcade/catalog.json", "level": "HIGH"},
         {"glob": "jewelglass-arcade/pubspec.yaml", "level": "HIGH"},
         {"glob": "jewelglass-arcade/pubspec.lock", "level": "HIGH"},
         {"glob": "AGENTS.md", "level": "HIGH"},

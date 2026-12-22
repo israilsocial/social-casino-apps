@@ -58,7 +58,7 @@ const appRoot = path.join(ROOT, guards.active_app_root || 'jewelglass-arcade');
   const jsonFiles = [
     path.join(ROOT, '.sdlc', 'guards.json'),
     path.join(ROOT, '.sdlc', 'capabilities.json'),
-    path.join(appRoot, 'assets', 'game', 'catalog.json'),
+    path.join(appRoot, 'catalog.json'),
   ];
   const failures = [];
   for (const f of jsonFiles) {
@@ -106,7 +106,7 @@ const appRoot = path.join(ROOT, guards.active_app_root || 'jewelglass-arcade');
   const t0 = Date.now();
   const allBundles = (guards.sync_bundles || []).map((rel) => path.join(ROOT, rel));
   const bundles = allBundles.filter((b) => fs.existsSync(b));
-  const coreFiles = ['index.html', 'game.js', 'engine-v2.js', 'rewards-v2.js', 'styles.css', 'catalog.json'];
+  const coreFiles = ['index.html', 'game.js', 'engine-v2.js', 'rewards-v2.js', 'styles.css'];
   const mismatches = [];
 
   if (bundles.length < 2) {
@@ -132,8 +132,19 @@ const appRoot = path.join(ROOT, guards.active_app_root || 'jewelglass-arcade');
         }
       }
     }
+    const catalogSrc = path.join(appRoot, 'catalog.json');
+    if (!fs.existsSync(catalogSrc)) {
+      mismatches.push(`missing ${path.relative(ROOT, catalogSrc)}`);
+    } else {
+      const catHash = sha256File(catalogSrc);
+      for (let i = 1; i < bundles.length; i++) {
+        const targetCat = path.join(bundles[i], 'catalog.json');
+        if (!fs.existsSync(targetCat)) mismatches.push(`missing ${path.relative(ROOT, targetCat)}`);
+        else if (sha256File(targetCat) !== catHash) mismatches.push(`hash mismatch ${path.relative(ROOT, targetCat)}`);
+      }
+    }
     if (mismatches.length === 0) {
-      record('bundle-sync', 'PASS', `${coreFiles.length} core files match SHA-256 across ${bundles.length} bundles`, Date.now() - t0);
+      record('bundle-sync', 'PASS', `${coreFiles.length + 1} core files (incl. catalog.json) match SHA-256 across ${bundles.length} bundles`, Date.now() - t0);
     } else {
       record('bundle-sync', 'FAIL', mismatches.join('; '), Date.now() - t0);
     }
