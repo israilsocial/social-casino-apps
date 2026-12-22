@@ -341,13 +341,17 @@ function catalogHref(rawUrl,fallbackHash){
   const hashIdx=u.indexOf("#");
   if(hashIdx>=0&&/^(index\.html)?#/i.test(u))return u.slice(hashIdx);
   if(/^https?:\/\//i.test(u))return u;
+  if(/^games\//i.test(u))return/\/lobby\//i.test(location.pathname)?`../${u}`:u;
   return fallbackHash;
 }
 function catalogImg(src,fallback){
   if(typeof src!="string"||!src.trim())return fallback;
   const s0=src.trim();
   if(/^https?:\/\//i.test(s0))return s0;
-  try{return new URL(s0,Jn).href}catch{return fallback}
+  try{
+    if(/^lobby\//i.test(s0)&&/\/lobby\//i.test(location.pathname))return new URL(`../${s0}`,Jn).href;
+    return new URL(s0,Jn).href;
+  }catch{return fallback}
 }
 function catalogEntry(idx){
   const list=catalogState?.all_games;
@@ -549,6 +553,7 @@ oe("weekly-gift-claim").addEventListener("click", () => {
 window.addEventListener("pagehide",()=>{rt()});
 P();
 if(/^https?:$/i.test(location.protocol)){
-  fetch(new URL("catalog.json",Jn).href,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d)applyCatalog(d)}).catch(()=>{});
+  const catUrls=/\/lobby\//i.test(location.pathname)?[new URL("../catalog.json",Jn).href,new URL("catalog.json",Jn).href]:[new URL("catalog.json",Jn).href,new URL("../catalog.json",Jn).href];
+  (async()=>{for(const u of catUrls){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){applyCatalog(await r.json());return}}catch{}}})();
 }
 })();
