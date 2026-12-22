@@ -1,5 +1,6 @@
 {
   "entryUrl": null,
+  "catalogUrl": null,
   "rewards_config": {
     "experiment": "all",
     "rewarded_ad_enabled": false,

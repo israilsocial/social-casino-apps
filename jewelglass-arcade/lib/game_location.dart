@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 class GameLocation {
-  const GameLocation(this.remote);
+  const GameLocation(this.remote, {this.catalogRemote});
 
   static const asset = 'assets/game/index.html';
   static const configAsset = 'catalog.json';
   final Uri? remote;
+  final Uri? catalogRemote;
 
   factory GameLocation.fromJson(
     String source, {
@@ -19,17 +20,53 @@ class GameLocation {
         (config['entryUrl'] != null && config['entryUrl'] is! String)) {
       throw const FormatException('Game settings must contain an entryUrl.');
     }
-    return GameLocation.fromBuild(
+    final rawCatalogUrl = config['catalogUrl'];
+    if (rawCatalogUrl != null && rawCatalogUrl is! String) {
+      throw const FormatException('catalogUrl must be a string or null.');
+    }
+    final entry = GameLocation.fromBuild(
       config['entryUrl'] as String? ?? '',
       localDevelopment: localDevelopment,
     );
+    final catalog = parseCatalogUrl(
+      rawCatalogUrl as String? ?? '',
+      localDevelopment: localDevelopment,
+    );
+    return GameLocation(entry.remote, catalogRemote: catalog);
   }
 
   factory GameLocation.fromBuild(
     String value, {
     bool localDevelopment = kDebugMode,
+    Uri? catalogRemote,
   }) {
-    if (value.isEmpty) return const GameLocation(null);
+    if (value.isEmpty) return GameLocation(null, catalogRemote: catalogRemote);
+    final url = _parseApprovedUri(value, localDevelopment: localDevelopment);
+    final normalizedPath = url.path.isEmpty || url.path == '/'
+        ? '/'
+        : (url.path.endsWith('/') ? url.path : '${url.path}/');
+    return GameLocation(
+      url.replace(path: normalizedPath),
+      catalogRemote: catalogRemote,
+    );
+  }
+
+  static Uri? parseCatalogUrl(
+    String value, {
+    bool localDevelopment = kDebugMode,
+  }) {
+    if (value.isEmpty) return null;
+    final url = _parseApprovedUri(value, localDevelopment: localDevelopment);
+    if (url.path.isEmpty || url.path == '/') {
+      throw const FormatException('Use an approved HTTPS catalog JSON URL.');
+    }
+    return url;
+  }
+
+  static Uri _parseApprovedUri(
+    String value, {
+    required bool localDevelopment,
+  }) {
     if (value.contains('..')) {
       throw const FormatException('Use an approved HTTPS game origin.');
     }
@@ -44,10 +81,7 @@ class GameLocation {
             !(localDevelopment && url.scheme == 'http' && _local(url.host)))) {
       throw const FormatException('Use an approved HTTPS game origin.');
     }
-    final normalizedPath = url.path.isEmpty || url.path == '/'
-        ? '/'
-        : (url.path.endsWith('/') ? url.path : '${url.path}/');
-    return GameLocation(url.replace(path: normalizedPath));
+    return url;
   }
 
   static bool _local(String host) {
@@ -63,27 +97,49 @@ class GameLocation {
         (parts[0] == 172 && parts[1]! >= 16 && parts[1]! <= 31);
   }
 
+  static bool _permitsUnderBase(Uri url, Uri approved) {
+    if (url.scheme != approved.scheme ||
+        url.host != approved.host ||
+        url.port != approved.port) {
+      return false;
+    }
+    final base = approved.path;
+    final path = url.path.isEmpty ? '/' : url.path;
+    if (base == '/') {
+      return path == '/' ||
+          path == '/index.html' ||
+          path == '/lobby' ||
+          path == '/lobby/' ||
+          path == '/lobby/index.html' ||
+          path.startsWith('/games/');
+    }
+    final trimmed = base.substring(0, base.length - 1);
+    return path == trimmed ||
+        path == base ||
+        path == '${base}index.html' ||
+        path == '${base}lobby' ||
+        path == '${base}lobby/' ||
+        path == '${base}lobby/index.html' ||
+        path.startsWith('${base}games/');
+  }
+
   bool permits(String value) {
     if (value.contains('..')) return false;
     final url = Uri.tryParse(value);
     if (url == null || url.userInfo.isNotEmpty || url.hasQuery) return false;
     if (remote case final approved?) {
-      if (url.scheme != approved.scheme ||
-          url.host != approved.host ||
-          url.port != approved.port) {
-        return false;
-      }
-      final base = approved.path;
-      if (base == '/') {
-        return url.path.isEmpty || url.path == '/' || url.path == '/index.html';
-      }
-      final trimmed = base.substring(0, base.length - 1);
-      return url.path == trimmed ||
-          url.path == base ||
-          url.path == '${base}index.html';
+      return _permitsUnderBase(url, approved);
     }
-    return url.scheme == 'file' &&
+    if (url.scheme == 'file' &&
         url.host.isEmpty &&
-        url.path.endsWith('/flutter_assets/$asset');
+        url.path.endsWith('/flutter_assets/$asset')) {
+      return true;
+    }
+    if (catalogRemote case final cat?) {
+      final idx = cat.path.lastIndexOf('/');
+      final basePath = idx <= 0 ? '/' : cat.path.substring(0, idx + 1);
+      return _permitsUnderBase(url, cat.replace(path: basePath));
+    }
+    return false;
   }
 }

@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'game_location.dart';
+import 'remote_catalog_stub.dart'
+    if (dart.library.io) 'remote_catalog.dart';
 import 'game_browser_stub.dart'
     if (dart.library.js_interop) 'game_browser_web.dart';
 
@@ -74,18 +76,41 @@ class _GameShellState extends State<GameShell> with WidgetsBindingObserver {
   Future<void> _loadConfiguredGame() async {
     try {
       const override = String.fromEnvironment('GAME_URL');
+      const catalogOverride = String.fromEnvironment('CATALOG_URL');
       final rawCatalog = await rootBundle.loadString(GameLocation.configAsset);
+      final baseLocation = GameLocation.fromJson(rawCatalog);
+      final catalogUri = catalogOverride.isEmpty
+          ? baseLocation.catalogRemote
+          : GameLocation.parseCatalogUrl(catalogOverride);
       final location = override.isEmpty
-          ? GameLocation.fromJson(rawCatalog)
-          : GameLocation.fromBuild(override);
+          ? GameLocation(baseLocation.remote, catalogRemote: catalogUri)
+          : GameLocation.fromBuild(override, catalogRemote: catalogUri);
       if (!mounted) return;
       _catalogJson = rawCatalog;
       _location = location;
+      if (catalogUri != null) {
+        unawaited(_refreshRemoteCatalog(catalogUri));
+      }
       await _load();
     } on FormatException {
       _configurationError();
     } on FlutterError {
       _configurationError();
+    }
+  }
+
+  Future<void> _refreshRemoteCatalog(Uri url) async {
+    final remoteBody = await fetchRemoteCatalog(url);
+    if (!mounted || remoteBody == null) return;
+    _catalogJson = remoteBody;
+    final controller = _controller;
+    if (controller == null || _loading || _error != null) return;
+    try {
+      await controller.runJavaScript(
+        'window.JG_APPLY_CATALOG && window.JG_APPLY_CATALOG(${jsonEncode(remoteBody)});',
+      );
+    } on PlatformException {
+      // Keep bundled offline catalog if WebView is transitioning.
     }
   }
 
