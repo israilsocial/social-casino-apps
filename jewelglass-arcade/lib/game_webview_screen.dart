@@ -113,7 +113,8 @@ class _GameWebViewScreenState extends State<GameWebViewScreen>
             } else if (fragment == 'home' &&
                 widget.initialHash != null &&
                 widget.initialHash != '#home') {
-              // User tapped "< Lobby" inside a bundled game -> return to Native Flutter Lobby
+              // User tapped "< Lobby" inside a bundled game -> return to Native Flutter Lobby without flashing HTML5 lobby
+              setState(() => _loading = true);
               if (Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
               }
@@ -130,11 +131,16 @@ class _GameWebViewScreenState extends State<GameWebViewScreen>
                   'window.JG_APPLY_CATALOG && window.JG_APPLY_CATALOG(${jsonEncode(raw)});',
                 );
               }
+              String? expectedView;
               if (widget.initialHash case final hash? when hash.isNotEmpty) {
                 final cleanHash = hash.startsWith('#') ? hash : '#$hash';
+                expectedView = _expectedViewForHash(cleanHash);
                 await controller.runJavaScript(
-                  'if (location.hash !== ${jsonEncode(cleanHash)}) { location.hash = ${jsonEncode(cleanHash)}; }',
+                  'if (location.hash !== ${jsonEncode(cleanHash)}) { location.hash = ${jsonEncode(cleanHash)}; window.dispatchEvent(new Event("hashchange")); }',
                 );
+              }
+              if (expectedView != null) {
+                await _waitForViewReady(controller, expectedView);
               }
               if (widget.isWelcomeMode && !_welcomeCompleted) {
                 // If user already completed age gate + today's welcome wheel, hand straight to Native Lobby
@@ -182,6 +188,39 @@ class _GameWebViewScreenState extends State<GameWebViewScreen>
       }
     } on PlatformException {
       _fail(controller, 'The game view could not start on this device.');
+    }
+  }
+
+  static String? _expectedViewForHash(String cleanHash) {
+    final name = cleanHash.startsWith('#') ? cleanHash.substring(1) : cleanHash;
+    if (name == 'game' || name.startsWith('game-')) return 'game';
+    if (name == 'rewards') return 'rewards';
+    if (name == 'privacy' || name == 'responsible-play' || name == 'terms') {
+      return name;
+    }
+    return null;
+  }
+
+  Future<void> _waitForViewReady(
+    WebViewController controller,
+    String expectedView,
+  ) async {
+    final checkJs = expectedView == 'game'
+        ? "Boolean(document.body && document.body.dataset.view === 'game' && document.querySelector('.game.canvas-active'))"
+        : "Boolean(document.body && document.body.dataset.view === ${jsonEncode(expectedView)})";
+    for (var i = 0; i < 30; i++) {
+      if (!mounted || _controller != controller || _error != null) return;
+      try {
+        final ready = await controller.runJavaScriptReturningResult(checkJs);
+        if (ready == true || ready == 'true' || ready == 1) {
+          // Allow one extra animation frame so the newly painted surface is committed.
+          await Future<void>.delayed(const Duration(milliseconds: 35));
+          return;
+        }
+      } on PlatformException {
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 40));
     }
   }
 
