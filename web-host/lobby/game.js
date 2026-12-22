@@ -400,7 +400,7 @@ function sn(){
   let bnHref=catalogHref(bn.banner_url,"#game");
   return`<section class="catalog-home">
     <section class="feature" aria-labelledby="featured-title">
-      <img class="feature-poster" src="${escHtml(bnImg)}" alt="" fetchpriority="high">
+      <img class="feature-poster" src="${escHtml(bnImg)}" alt="" width="840" height="322" fetchpriority="high" decoding="async">
       <div class="feature-content">
         <h1 id="featured-title">${escHtml(bnName)}</h1>
         <p>${V2?V2.GAMES[0].tagline:"20 cascading paylines on a 5x3 gem reel"}</p>
@@ -420,7 +420,7 @@ function sn(){
       let href=catalogHref(item?.url,`#preview-${idx}`);
       let cardHref=href.startsWith("#game")?`#preview-${idx}`:href;
       return`<li><a href="${escHtml(cardHref)}" aria-label="${escHtml(label)} Available to play">
-      <img src="${escHtml(img)}" alt="" width="384" height="384" loading="lazy">
+      <img src="${escHtml(img)}" alt="" width="320" height="320" loading="lazy" decoding="async">
       ${pn(idx)}
     </a></li>`}).join("")}</ul>
     <div class="lobby-links">${q("How to Play","how-to-play")}${q("Responsible Play","responsible-play")}${q("Support","support")}</div>
@@ -435,14 +435,14 @@ function On(e){
   return`${xt("home","Back")}<article class="game-detail">
     <h1 class="flyer-title">${escHtml(t)}</h1>
     <div class="detail-panels">
-      <div class="detail-cover"><img src="${escHtml(cover)}" alt="">${pn(e)}</div>
-      <div class="detail-reel-preview"><strong>Reel symbols (16 unique)</strong><span>${gameSymbols(e).map((n,o)=>`<img src="${re(o,e)}" alt="${n.name}">`).join("")}</span></div>
+      <div class="detail-cover"><img src="${escHtml(cover)}" alt="" width="320" height="320" decoding="async">${pn(e)}</div>
+      <div class="detail-reel-preview"><strong>Reel symbols (16 unique)</strong><span>${gameSymbols(e).map((n,o)=>`<img src="${re(o,e)}" alt="${n.name}" width="160" height="160" loading="lazy" decoding="async">`).join("")}</span></div>
     </div>
     <a class="detail-play" href="${escHtml(playHref)}">Play Now</a>
     <p>${escHtml(desc)}</p>
     <section class="recommendations">
     <h2>Other Games You Might Like</h2>
-    <div class="related-games">${recIds.map(n=>{let reItem=catalogEntry(n);return`<a href="#preview-${n}"><img src="${escHtml(catalogImg(reItem.icon,ht(n)))}" alt=""><span>${escHtml(reItem.name||j[n])}</span></a>`}).join("")}</div>
+    <div class="related-games">${recIds.map(n=>{let reItem=catalogEntry(n);return`<a href="#preview-${n}"><img src="${escHtml(catalogImg(reItem.icon,ht(n)))}" alt="" width="320" height="320" loading="lazy" decoding="async"><span>${escHtml(reItem.name||j[n])}</span></a>`}).join("")}</div>
     </section>
   </article>`}function fn(){return g?te("stop"):te("repeat")}function _n(){const bonus=activePrismBonus();let e=V2?V2.GAMES[E]:we(),t=e?.cols??5,n=e?.rows??3,o=ge&&!H?(le.displayWins??le.wins):[],r=new Set(o.flatMap(k=>[...k.cells])),c=bonus?.bet??s.bet,p=_.findIndex(k=>k===c),f=s.credits,b=E===0&&!Mt,m=b||C||H||!Z,I=b?"loading":C?"spinning":ge?"result":"ready",h=f<_[0],y=o.length>0&&!H&&!C,M=[..._].reverse().find(k=>k<=f),$=`<button class="auto-spin" data-action="auto" title="${g?"Stop Auto":"Auto Spin"}" aria-label="${g?"Stop Auto ("+g.remaining+" left)":"Auto Spin"}" aria-pressed="${!!g}" ${g?`aria-description="${C?"The current round will finish. ":""}${g.remaining} more rounds queued."`:'aria-haspopup="dialog"'} ${!g&&(m||(!bonus&&f<c))?"disabled":""}>
     ${fn()}</button>`,x=`<button class="max-bet" data-action="max-bet" title="Max Bet" aria-label="Max Bet" ${m||bonus||g||M===void 0||c===M?"disabled":""}>${te("maxBet")}</button>`;return`<div class="game-top-bar">${xt()}${prismStatus()}</div><section class="game" data-spinning="${C}" data-phase="${I}">

@@ -26,3 +26,13 @@ flutter:
     - assets/game/
     - assets/game/assets/
     - assets/icons/
+  fonts:
+    - family: Cinzel
+      fonts:
+        - asset: assets/game/assets/cinzel.ttf
+    - family: Fraunces
+      fonts:
+        - asset: assets/game/assets/fraunces.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/game/assets/inter.ttf

@@ -36,6 +36,7 @@ class JewelglassArcadeApp extends StatelessWidget {
       title: 'Jewelglass Arcade',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        fontFamily: 'Inter',
         colorScheme: ColorScheme.fromSeed(
           seedColor: _gold,
           brightness: Brightness.dark,
