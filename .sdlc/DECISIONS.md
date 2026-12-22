@@ -18,6 +18,6 @@ Do not copy policy text here; link it so there is one source of truth.
 
 - Local workspace only: no pushes, merges, store uploads, or production deployments without explicit human approval.
 - Store compliance: simulated social casino for adults (18+), virtual credits only with no cash value, genuine RNG (`94%` to `97%` RTP), no deceptive ad redirects inside store builds.
-- Standalone offline-first architecture: bundled `assets/game/` is the default; keep `build/luxury-online/` and `build/webflow-upload/` synced with `assets/game/`.
+- Standalone offline-first architecture: bundled `assets/game/` is the default; keep `build/jewelglass-arcade/`, `build/webflow-upload/`, and `web-host/` synced with `assets/game/`.
 - Secrets protection: never print or commit `jewelglass-arcade/android/key.properties` or keystore credentials.
 - Branding: use Jewelglass Arcade (`com.jewelglass.arcade`) only; never reuse live casino brand names or third-party assets.

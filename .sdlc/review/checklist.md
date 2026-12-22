@@ -15,7 +15,7 @@ Shared by the author and every reviewer. Check each item the change touches; ski
 - Branding remains unique to Jewelglass Arcade (`com.jewelglass.arcade`).
 
 ## Bundle sync and offline-first safety
-- Edited web assets in `luxury-online-app/assets/game/` are synced with matching SHA-256 hashes to `luxury-online-app/build/luxury-online/` and `luxury-online-app/build/webflow-upload/`.
+- Edited web assets in `jewelglass-arcade/assets/game/` are synced with matching SHA-256 hashes to `build/jewelglass-arcade/`, `build/webflow-upload/`, and regenerated `web-host/`.
 - Localhost-only dev URL flags (`?reset-daily=1`, `?reset-welcome=1`) stay strictly gated to `127.0.0.1` / `localhost`.
 - Offline bundled playback works without network access.
 
