@@ -664,19 +664,6 @@
     ctx.restore();
   }
 
-  function drawMotionBlur(ctx, gameIndex, x, y, w, h, speedRatio, reduced) {
-    if (reduced || speedRatio < 0.25) return;
-    const game = GAMES[gameIndex];
-    const a = Math.min(0.22, (speedRatio - 0.25) * 0.3);
-    ctx.save();
-    ctx.fillStyle = game.theme.spark;
-    ctx.globalAlpha = a * 0.55;
-    ctx.fillRect(x + w * 0.16, y + h * 0.08, w * 0.68, h * 0.84);
-    ctx.globalAlpha = a;
-    ctx.fillRect(x + w * 0.28, y + h * 0.18, w * 0.44, h * 0.64);
-    ctx.restore();
-  }
-
   function drawSelectedOutline(ctx, gameIndex, cellIdx, R, cols, rows) {
     if (cellIdx === null || cellIdx === undefined || cellIdx < 0) return;
     const game = GAMES[gameIndex];
@@ -1257,7 +1244,6 @@
     scoreSpin,
     simulatePaidSpin,
     drawIdleSheen,
-    drawMotionBlur,
     drawSelectedOutline,
     drawCellEffect,
     drawWinBurst,
