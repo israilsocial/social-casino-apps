@@ -5,12 +5,13 @@
     "game_name": "Prism Stacks"
   },
   "featured_games": [
+    10,
     1,
     2,
-    3,
-    4
+    3
   ],
   "recommended_games": [
+    10,
     2,
     3,
     4,
@@ -120,6 +121,17 @@
       "icon": "lobby/assets/jewelglass-cover-8.webp",
       "other_images": "lobby/assets/jewelglass-cover-8.webp",
       "description": "5x5 moonlit forest slot with 25 fixed paylines and high-paying Wolf Sun Wilds."
+    },
+    {
+      "game_id": 10,
+      "titles": "",
+      "content": "",
+      "game_data": "",
+      "name": "Sunstone Sands",
+      "url": "games/sunstone-sands/",
+      "icon": "lobby/assets/jewelglass-cover-9.webp",
+      "other_images": "lobby/assets/jewelglass-cover-9.webp",
+      "description": "5x3 desert temple slot with 10 paylines that pay in both directions."
     }
   ]
 }

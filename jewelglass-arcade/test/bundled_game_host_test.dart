@@ -311,6 +311,7 @@ void main() {
 
     // Moonwood Patrol is in All Games but not in Featured.
     expect(find.text('Featured'), findsOneWidget);
+    expect(find.text('Sunstone Sands'), findsOneWidget);
     expect(find.text('Moonwood Patrol'), findsNothing);
 
     await tester.tap(find.text('All Games'));

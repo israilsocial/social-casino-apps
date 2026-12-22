@@ -141,7 +141,7 @@ function runGameSimulation(gameIndex, spins, bet, baseSeed) {
 
 const opts = parseArgs(process.argv.slice(2));
 const gameIndices = opts.game === "all"
-  ? [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
   : opts.game.split(",").map(Number);
 
 const results = [];

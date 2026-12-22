@@ -1,5 +1,5 @@
 "use strict";
-// Unified 9-game math engine, per-game visual effects, and per-game Web Audio synthesizer
+// Unified 10-game math engine, per-game visual effects, and per-game Web Audio synthesizer
 // for Jewelglass Arcade. Loaded before game.js; also importable in Node for deterministic QA.
 (function (root) {
   function rowsToCells(rowsArr, cols) {
@@ -23,6 +23,14 @@
     [0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [12, 13, 14],
     [0, 4, 8], [6, 4, 2], [6, 10, 14], [12, 10, 8],
   ];
+
+  const LINES_5x3_10 = [
+    [1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [2, 2, 2, 2, 2],
+    [0, 1, 2, 1, 0], [2, 1, 0, 1, 2],
+    [0, 0, 1, 2, 2], [2, 2, 1, 0, 0],
+    [1, 0, 0, 0, 1], [1, 2, 2, 2, 1],
+    [0, 1, 1, 1, 0],
+  ].map((r) => rowsToCells(r, 5));
 
   const LINES_5x4_20 = [
     [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [2, 2, 2, 2, 2], [3, 3, 3, 3, 3],
@@ -282,6 +290,31 @@
       instructions: "Match 3, 4 or 5 identical symbols left-to-right across 25 fixed paylines on a 5x5 board. Wolf Sun Wilds substitute for any regular symbol and pay their own high-value lines.",
       theme: { glow: "#9ec5ff", accent: "#ffd97d", spark: "#e4efff", particle: "stardust" },
       audio: { wave: "sine", scale: [293.66, 329.63, 349.23, 392.0, 440.0, 466.16, 523.25, 587.33] },
+    },
+    {
+      id: 9,
+      name: "Sunstone Sands",
+      cols: 5,
+      rows: 3,
+      rule: "lines_both_ways",
+      lines: LINES_5x3_10,
+      wildProb: 0.017,
+      weights: [19, 17, 14.5, 12, 9, 7, 6, 4.8, 3.8, 3.0, 2.3, 1.6],
+      pays3: [1.22, 1.46, 1.82, 2.33, 3.04, 3.95, 5.06, 6.48, 8.50, 11.1, 14.6, 20.2],
+      payScale4: 2.6,
+      payScale5: 7.0,
+      wildLine3: 16.2,
+      freeSpinMult: 1.5,
+      names: [
+        "Temple J", "Temple Q", "Temple K", "Temple A",
+        "Clay Urn", "River Lotus", "Golden Ankh", "Pyramid Medallion",
+        "Desert Eye", "Jade Scarab", "Crook and Fan", "Golden Pharaoh",
+        "Winged Sun Wild", "Oasis Scatter", "Tomb Chest", "Sand Timer"
+      ],
+      tagline: "5x3 desert temple with 10 lines that pay both ways",
+      instructions: "Match 3, 4 or 5 identical symbols across 10 fixed paylines on a 5x3 temple board. Lines pay from left to right and from right to left.",
+      theme: { glow: "#ffb938", accent: "#2fd8cf", spark: "#ffe39a", particle: "spark" },
+      audio: { wave: "triangle", scale: [293.66, 311.13, 369.99, 392.0, 440.0, 466.16, 523.25, 587.33] },
     },
   ];
 
@@ -1009,6 +1042,8 @@
     { bpm: 110, root: 47, lead: "warm", beat: "drive", chords: [[0, "m"], [8, "M"], [3, "M"], [10, "M"], [0, "m"], [5, "m"], [8, "M"], [7, "M"]], arp: [0, 2, 3, 2, 0, 2, 4, 2], tune: [5, null, null, 4, 3, null, 4, null, 2, null, 3, null, null, null, 3, 4] },
     // Moonwood Patrol: slow and mysterious
     { bpm: 92, root: 50, lead: "bell", beat: "brush", chords: [[0, "m"], [8, "M7"], [5, "m7"], [0, "m"], [3, "M7"], [10, "M"], [8, "M7"], [7, "s"]], arp: [0, null, 2, 3, null, 4, 3, null], tune: [4, null, null, null, 3, null, 5, null, 4, null, null, 2, null, null, null, null] },
+    // Sunstone Sands: desert caravan
+    { bpm: 100, root: 50, lead: "flute", beat: "clock", chords: [[0, "M"], [1, "M"], [0, "M"], [10, "m"], [0, "M"], [1, "M"], [10, "m"], [0, "M"]], arp: [0, null, 2, 3, 2, null, 1, 2], tune: [4, null, 5, 4, 3, null, null, 4, 3, 2, 3, null, 2, null, null, null] },
   ];
   const MUSIC_BARS = 16;
   const MUSIC_TAIL = 2;
