@@ -646,6 +646,8 @@
     const ch = R.h / rows;
     const phase = (timeMs / 2400) % 1;
     ctx.save();
+    ctx.fillStyle = game.theme.glow;
+    const rad = Math.min(cw, ch) * 0.36;
     for (let i = 0; i < grid.length; i++) {
       const sym = grid[i];
       if (sym < 8) continue; // Subtle idle sheen on premiums & feature icons only
@@ -654,28 +656,24 @@
       const local = (phase + (i % cols) * 0.13 + Math.floor(i / cols) * 0.19) % 1;
       const pulse = Math.sin(local * Math.PI);
       if (pulse < 0.35) continue;
-      const alpha = (pulse - 0.35) * 0.24;
-      const grad = ctx.createRadialGradient(x + cw * 0.5, y + ch * 0.5, cw * 0.05, x + cw * 0.5, y + ch * 0.5, cw * 0.45);
-      grad.addColorStop(0, game.theme.glow);
-      grad.addColorStop(1, "transparent");
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = grad;
-      ctx.fillRect(x + 2, y + 2, cw - 4, ch - 4);
+      ctx.globalAlpha = (pulse - 0.35) * 0.16;
+      ctx.beginPath();
+      ctx.arc(x + cw * 0.5, y + ch * 0.5, rad, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
 
   function drawMotionBlur(ctx, gameIndex, x, y, w, h, speedRatio, reduced) {
-    if (reduced || speedRatio < 0.22) return;
+    if (reduced || speedRatio < 0.25) return;
     const game = GAMES[gameIndex];
+    const a = Math.min(0.22, (speedRatio - 0.25) * 0.3);
     ctx.save();
-    ctx.globalAlpha = Math.min(0.28, (speedRatio - 0.22) * 0.36);
-    const grad = ctx.createLinearGradient(x, y, x, y + h);
-    grad.addColorStop(0, "transparent");
-    grad.addColorStop(0.5, game.theme.spark);
-    grad.addColorStop(1, "transparent");
-    ctx.fillStyle = grad;
-    ctx.fillRect(x + w * 0.14, y, w * 0.72, h);
+    ctx.fillStyle = game.theme.spark;
+    ctx.globalAlpha = a * 0.55;
+    ctx.fillRect(x + w * 0.16, y + h * 0.08, w * 0.68, h * 0.84);
+    ctx.globalAlpha = a;
+    ctx.fillRect(x + w * 0.28, y + h * 0.18, w * 0.44, h * 0.64);
     ctx.restore();
   }
 
