@@ -219,18 +219,18 @@ function claimWelcomeReward(action) {
       // 1st attempt: automatic miss -> lands on red "Try Again" wedge
       isMiss = true;
       segment = pickMissSegment();
-    } else if (roll < 0.10) {
-      // 10% chance: +150 Free Spins (shared across all games)
+    } else if (roll < 0.02) {
+      // 2% chance: +150 Free Spins (shared across all games)
       segment = 9;
       prize = Ue[segment];
       freeSpinsCount = 150;
-    } else if (roll < 0.30) {
-      // 20% chance: +100 Free Spins (shared across all games)
+    } else if (roll < 0.07) {
+      // 5% chance: +100 Free Spins (shared across all games)
       segment = 4;
       prize = Ue[segment];
       freeSpinsCount = 100;
-    } else if (isFinalChance) {
-      // Final chance guaranteed win: credit wedge
+    } else if (roll < 0.35 || isFinalChance) {
+      // 28% credit win on Attempts 2-4, or 93% credit win on final Attempt 5
       segment = pickCreditSegment();
       prize = Ue[segment];
       freeSpinsCount = 0;
