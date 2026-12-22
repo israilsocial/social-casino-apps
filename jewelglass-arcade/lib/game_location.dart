@@ -137,7 +137,10 @@ class GameLocation {
     }
     if (catalogRemote case final cat?) {
       final idx = cat.path.lastIndexOf('/');
-      final basePath = idx <= 0 ? '/' : cat.path.substring(0, idx + 1);
+      var basePath = idx <= 0 ? '/' : cat.path.substring(0, idx + 1);
+      if (basePath.endsWith('/app-data/')) {
+        basePath = basePath.substring(0, basePath.length - 'app-data/'.length);
+      }
       return _permitsUnderBase(url, cat.replace(path: basePath));
     }
     return false;

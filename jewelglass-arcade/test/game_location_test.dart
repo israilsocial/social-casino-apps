@@ -60,12 +60,13 @@ void main() {
     expect(hosted.permits('https://evil.com/jewelglass-arcade/games/moonwood-patrol/'), isFalse);
 
     final offlineWithRemoteCatalog = GameLocation.fromJson(
-      '{"entryUrl": null, "catalogUrl": "https://cdn.example.com/arcade/catalog.json"}',
+      '{"entryUrl": null, "catalogUrl": "https://cdn.example.com/arcade/app-data/catalog.json"}',
       localDevelopment: false,
     );
     expect(offlineWithRemoteCatalog.remote, isNull);
-    expect(offlineWithRemoteCatalog.catalogRemote.toString(), 'https://cdn.example.com/arcade/catalog.json');
+    expect(offlineWithRemoteCatalog.catalogRemote.toString(), 'https://cdn.example.com/arcade/app-data/catalog.json');
     expect(offlineWithRemoteCatalog.permits('file:///android_asset/flutter_assets/assets/game/index.html'), isTrue);
+    expect(offlineWithRemoteCatalog.permits('https://cdn.example.com/arcade/lobby/index.html'), isTrue);
     expect(offlineWithRemoteCatalog.permits('https://cdn.example.com/arcade/games/prism-stacks/'), isTrue);
     expect(offlineWithRemoteCatalog.permits('https://cdn.example.com/other/'), isFalse);
 

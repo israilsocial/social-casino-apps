@@ -1,11 +1,4 @@
 {
-  "entryUrl": null,
-  "catalogUrl": null,
-  "rewards_config": {
-    "experiment": "all",
-    "rewarded_ad_enabled": false,
-    "rewarded_ad_credits": 500
-  },
   "banner": {
     "banner_image": "lobby/assets/jewelglass-feature.webp",
     "banner_url": "games/prism-stacks/",

@@ -6,7 +6,7 @@ Repository for standalone simulated social casino apps.
 
 | Path | Purpose |
 |---|---|
-| `web-host/` | **Live web hosting upload folder** (`catalog.json`, `index.html`, `_headers`, `lobby/`, and `games/<slug>/` for all 9 games). Upload only this folder's contents to your web host. |
+| `web-host/` | **Live web hosting upload folder** (`app-data/catalog.json`, `index.html`, `_headers`, `lobby/`, and `games/<slug>/` for all 9 games). Upload only this folder's contents to your web host. |
 | `jewelglass-arcade/` | **Flutter mobile app** (`com.jewelglass.arcade`, Android & iOS) with offline bundled fallback and `jewelglass-arcade/catalog.json` (`entryUrl`). |
 | `docs/` | Store submission checklist & reviewer notes (`JEWELGLASS_STORE_SUBMISSION.md`). |
 | `.sdlc/` | Lightweight SDLC workflow, risk guards, and `scripts/check.mjs`. |

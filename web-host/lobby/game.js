@@ -553,7 +553,9 @@ oe("weekly-gift-claim").addEventListener("click", () => {
 window.addEventListener("pagehide",()=>{rt()});
 P();
 if(/^https?:$/i.test(location.protocol)){
-  const catUrls=/\/lobby\//i.test(location.pathname)?[new URL("../catalog.json",Jn).href,new URL("catalog.json",Jn).href]:[new URL("catalog.json",Jn).href,new URL("../catalog.json",Jn).href];
+  const catUrls=/\/lobby\//i.test(location.pathname)
+    ?[new URL("../app-data/catalog.json",Jn).href,new URL("../catalog.json",Jn).href,new URL("catalog.json",Jn).href]
+    :[new URL("app-data/catalog.json",Jn).href,new URL("catalog.json",Jn).href,new URL("../app-data/catalog.json",Jn).href];
   (async()=>{for(const u of catUrls){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){applyCatalog(await r.json());return}}catch{}}})();
 }
 })();

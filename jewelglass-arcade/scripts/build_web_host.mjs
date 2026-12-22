@@ -98,27 +98,30 @@ const hostedGames = (baseCatalog.all_games || []).map((g, i) => {
   };
 });
 
-// 3. Write root web-host/catalog.json
+// 3. Write web-host/app-data/catalog.json (clean catalog schema matching app-data/catalog.json)
 const hostedCatalog = {
-  ...baseCatalog,
   banner: {
-    ...(baseCatalog.banner || {}),
     banner_image:
       typeof baseCatalog.banner?.banner_image === 'string' && baseCatalog.banner.banner_image.startsWith('assets/')
         ? `lobby/${baseCatalog.banner.banner_image}`
         : baseCatalog.banner?.banner_image || 'lobby/assets/jewelglass-feature.webp',
     banner_url: `games/${GAME_SLUGS[0]}/`,
+    game_name: baseCatalog.banner?.game_name || hostedGames[0]?.name || 'Prism Stacks',
   },
+  featured_games: Array.isArray(baseCatalog.featured_games) ? baseCatalog.featured_games : [1, 2, 3, 4],
+  recommended_games: Array.isArray(baseCatalog.recommended_games) ? baseCatalog.recommended_games : [2, 3, 4, 5, 6, 7, 8, 9, 1],
   all_games: hostedGames,
 };
-fs.writeFileSync(path.join(OUT_ROOT, 'catalog.json'), JSON.stringify(hostedCatalog, null, 2) + '\n', 'utf8');
+const OUT_APP_DATA = path.join(OUT_ROOT, 'app-data');
+fs.mkdirSync(OUT_APP_DATA, { recursive: true });
+fs.writeFileSync(path.join(OUT_APP_DATA, 'catalog.json'), JSON.stringify(hostedCatalog, null, 2) + '\n', 'utf8');
 
 // 4. Write root web-host/index.html and _headers
 fs.writeFileSync(path.join(OUT_ROOT, 'index.html'), redirectHtml('Jewelglass Arcade', './lobby/index.html'), 'utf8');
 fs.writeFileSync(
   path.join(OUT_ROOT, '_headers'),
-  `/catalog.json\n  Cache-Control: no-cache\n/lobby/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+  `/app-data/catalog.json\n  Cache-Control: no-cache\n/lobby/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
   'utf8'
 );
 
-console.log(`Generated web-host/ with catalog.json, lobby/ (${coreFiles.length} core files + assets), and ${hostedGames.length} game folders under games/.`);
+console.log(`Generated web-host/ with app-data/catalog.json, lobby/ (${coreFiles.length} core files + assets), and ${hostedGames.length} game folders under games/.`);
