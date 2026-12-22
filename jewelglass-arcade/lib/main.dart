@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +55,7 @@ class GameShell extends StatefulWidget {
 
 class _GameShellState extends State<GameShell> with WidgetsBindingObserver {
   var _location = const GameLocation(null);
+  String? _catalogJson;
   WebViewController? _controller;
   Timer? _timeout;
   var _route = 'home';
@@ -72,12 +74,12 @@ class _GameShellState extends State<GameShell> with WidgetsBindingObserver {
   Future<void> _loadConfiguredGame() async {
     try {
       const override = String.fromEnvironment('GAME_URL');
+      final rawCatalog = await rootBundle.loadString(GameLocation.configAsset);
       final location = override.isEmpty
-          ? GameLocation.fromJson(
-              await rootBundle.loadString(GameLocation.configAsset),
-            )
+          ? GameLocation.fromJson(rawCatalog)
           : GameLocation.fromBuild(override);
       if (!mounted) return;
+      _catalogJson = rawCatalog;
       _location = location;
       await _load();
     } on FormatException {
@@ -168,6 +170,11 @@ class _GameShellState extends State<GameShell> with WidgetsBindingObserver {
               await controller.runJavaScript(
                 "document.documentElement.classList.add('native-shell')",
               );
+              if (_catalogJson case final raw?) {
+                await controller.runJavaScript(
+                  'window.JG_APPLY_CATALOG && window.JG_APPLY_CATALOG(${jsonEncode(raw)});',
+                );
+              }
               if (const bool.fromEnvironment('LUXURY_PIXI_PROTOTYPE')) {
                 await controller.runJavaScript(
                   "window.dispatchEvent(new Event('luxury-pixi-preview'))",

@@ -332,14 +332,75 @@ function jn(){let e=s.welcomeReward;return`<section class="wheel-welcome">
         <button type="submit" class="gold">Verify age</button>
       </form>
       <small>Your date is checked on this device. Only the result is saved.</small>
-      ${q("Privacy Policy","privacy","text-link")}</section>`:jn()}function St(e){return new URL(`assets/${e}.webp`,Jn).href}function pn(e){let t=V2?V2.GAMES[e]:(Le[e-1]??{cols:5,rows:3});return`<span class="catalog-caption"><span class="catalog-name">${j[e]}</span>
-    <small>${t.cols} \xD7 ${t.rows} reels</small></span>`}function sn(){let e=v==="classic",t=e?Dn:j;return`<section class="catalog-home">
+      ${q("Privacy Policy","privacy","text-link")}</section>`:jn()}function St(e){return new URL(`assets/${e}.webp`,Jn).href}
+let catalogState=null;
+function escHtml(val){return String(val??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function catalogHref(rawUrl,fallbackHash){
+  if(typeof rawUrl!="string"||!rawUrl.trim())return fallbackHash;
+  const u=rawUrl.trim();
+  const hashIdx=u.indexOf("#");
+  if(hashIdx>=0&&/^(index\.html)?#/i.test(u))return u.slice(hashIdx);
+  if(/^https?:\/\//i.test(u))return u;
+  return fallbackHash;
+}
+function catalogImg(src,fallback){
+  if(typeof src!="string"||!src.trim())return fallback;
+  const s0=src.trim();
+  if(/^https?:\/\//i.test(s0))return s0;
+  try{return new URL(s0,Jn).href}catch{return fallback}
+}
+function catalogEntry(idx){
+  const list=catalogState?.all_games;
+  if(Array.isArray(list)&&list.length){
+    const found=list.find(g=>Number(g?.game_id)===idx+1)||list[idx];
+    if(found)return found;
+  }
+  return {
+    game_id:idx+1,
+    name:j[idx],
+    url:`index.html#${Q(idx)}`,
+    icon:`assets/jewelglass-cover-${idx}.webp`,
+    other_images:`assets/jewelglass-cover-${idx}.webp`,
+    description:V2?V2.GAMES[idx]?.instructions:(Le[idx-1]?.instructions??"")
+  };
+}
+function applyCatalog(raw){
+  try{
+    const data=typeof raw=="string"?JSON.parse(raw):raw;
+    if(!data||typeof data!="object")return;
+    catalogState=data;
+    if(Array.isArray(data.all_games)){
+      data.all_games.forEach((g,i)=>{
+        const idx=Number.isInteger(g?.game_id)&&g.game_id>=1&&g.game_id<=j.length?g.game_id-1:i;
+        if(idx>=0&&idx<j.length&&typeof g?.name=="string"&&g.name.trim())j[idx]=g.name.trim();
+      });
+    }
+    if(data.rewards_config&&globalThis.JG_REWARDS?.setConfig){
+      globalThis.JG_REWARDS.setConfig(data.rewards_config);
+    }
+    if(typeof P=="function"&&L)P();
+  }catch{}
+}
+globalThis.JG_APPLY_CATALOG=applyCatalog;
+function pn(e){let t=V2?V2.GAMES[e]:(Le[e-1]??{cols:5,rows:3}),entry=catalogEntry(e);return`<span class="catalog-caption"><span class="catalog-name">${escHtml(entry.name||j[e])}</span>
+    <small>${t.cols} \xD7 ${t.rows} reels</small></span>`}
+function sn(){
+  let e=v==="classic";
+  let allList=Array.isArray(catalogState?.all_games)&&catalogState.all_games.length?catalogState.all_games:j.map((name,i)=>catalogEntry(i));
+  let featIds=Array.isArray(catalogState?.featured_games)&&catalogState.featured_games.length?catalogState.featured_games:[1,2,3,4];
+  let items=e?featIds.map(id=>allList.find(g=>Number(g?.game_id)===Number(id))).filter(Boolean):allList;
+  if(!items.length)items=allList;
+  let bn=catalogState?.banner||{};
+  let bnName=bn.game_name||j[0];
+  let bnImg=catalogImg(bn.banner_image,St("jewelglass-feature"));
+  let bnHref=catalogHref(bn.banner_url,"#game");
+  return`<section class="catalog-home">
     <section class="feature" aria-labelledby="featured-title">
-      <img class="feature-poster" src="${St("jewelglass-feature")}" alt="" fetchpriority="high">
+      <img class="feature-poster" src="${escHtml(bnImg)}" alt="" fetchpriority="high">
       <div class="feature-content">
-        <h1 id="featured-title">${j[0]}</h1>
+        <h1 id="featured-title">${escHtml(bnName)}</h1>
         <p>${V2?V2.GAMES[0].tagline:"20 cascading paylines on a 5x3 gem reel"}</p>
-        <a class="feature-play" href="#game" aria-label="Play ${j[0]}">Play now ${te("arrowRight")}</a>
+        <a class="feature-play" href="${escHtml(bnHref)}" aria-label="Play ${escHtml(bnName)}">Play now ${te("arrowRight")}</a>
       </div>
     </section>
     ${globalThis.JG_REWARDS?globalThis.JG_REWARDS.renderLobbyBanner(s,B,re):""}
@@ -347,23 +408,37 @@ function jn(){let e=s.welcomeReward;return`<section class="wheel-welcome">
       <a href="#home" aria-current="${e?"false":"page"}"><img src="${re(12,0)}" alt="">All Games</a>
       <a href="#classic" aria-current="${e?"page":"false"}"><img src="${re(5,0)}" alt="">Classic Games</a>
     </nav>
-    <h2 class="catalog-heading">${e?"Classic games":"Game collection"}</h2>
-    <ul class="catalog-grid">${t.map((n,o)=>`<li><a href="#preview-${o}" aria-label="${n} Available to play">
-      <img src="${ht(o)}" alt="" width="384" height="384" loading="lazy">
-      ${pn(o)}
-    </a></li>`).join("")}</ul>
+    <h2 class="catalog-heading">${e?"Featured games":"Game collection"}</h2>
+    <ul class="catalog-grid">${items.map((item,pos)=>{
+      let idx=Number.isInteger(item?.game_id)&&item.game_id>=1&&item.game_id<=j.length?item.game_id-1:pos;
+      let label=item?.name||j[idx];
+      let img=catalogImg(item?.icon,ht(idx));
+      let href=catalogHref(item?.url,`#preview-${idx}`);
+      let cardHref=href.startsWith("#game")?`#preview-${idx}`:href;
+      return`<li><a href="${escHtml(cardHref)}" aria-label="${escHtml(label)} Available to play">
+      <img src="${escHtml(img)}" alt="" width="384" height="384" loading="lazy">
+      ${pn(idx)}
+    </a></li>`}).join("")}</ul>
     <div class="lobby-links">${q("How to Play","how-to-play")}${q("Responsible Play","responsible-play")}${q("Support","support")}</div>
-  </section>`}function On(e){let t=j[e];return`${xt("home","Back")}<article class="game-detail">
-    <h1 class="flyer-title">${t}</h1>
+  </section>`}
+function On(e){
+  let entry=catalogEntry(e),t=entry.name||j[e],cover=catalogImg(entry.icon,ht(e)),playHref=catalogHref(entry.url,`#${Q(e)}`);
+  let recIds=Array.isArray(catalogState?.recommended_games)&&catalogState.recommended_games.length
+    ?catalogState.recommended_games.map(id=>Number(id)-1).filter(i=>i>=0&&i<j.length&&i!==e).slice(0,3)
+    :Wn[e];
+  if(!recIds.length)recIds=Wn[e];
+  let desc=entry.description||(V2?V2.GAMES[e].instructions:(Le[e-1]?.instructions??""));
+  return`${xt("home","Back")}<article class="game-detail">
+    <h1 class="flyer-title">${escHtml(t)}</h1>
     <div class="detail-panels">
-      <div class="detail-cover"><img src="${ht(e)}" alt="">${pn(e)}</div>
+      <div class="detail-cover"><img src="${escHtml(cover)}" alt="">${pn(e)}</div>
       <div class="detail-reel-preview"><strong>Reel symbols (16 unique)</strong><span>${gameSymbols(e).map((n,o)=>`<img src="${re(o,e)}" alt="${n.name}">`).join("")}</span></div>
     </div>
-    ${q("Play Now",Q(e),"detail-play")}
-    <p>${V2?V2.GAMES[e].instructions:(Le[e-1]?.instructions??"")}</p>
+    <a class="detail-play" href="${escHtml(playHref)}">Play Now</a>
+    <p>${escHtml(desc)}</p>
     <section class="recommendations">
     <h2>Other Games You Might Like</h2>
-    <div class="related-games">${Wn[e].map(n=>`<a href="#preview-${n}"><img src="${ht(n)}" alt=""><span>${j[n]}</span></a>`).join("")}</div>
+    <div class="related-games">${recIds.map(n=>{let reItem=catalogEntry(n);return`<a href="#preview-${n}"><img src="${escHtml(catalogImg(reItem.icon,ht(n)))}" alt=""><span>${escHtml(reItem.name||j[n])}</span></a>`}).join("")}</div>
     </section>
   </article>`}function fn(){return g?te("stop"):te("repeat")}function _n(){const bonus=activePrismBonus();let e=V2?V2.GAMES[E]:we(),t=e?.cols??5,n=e?.rows??3,o=ge&&!H?(le.displayWins??le.wins):[],r=new Set(o.flatMap(k=>[...k.cells])),c=bonus?.bet??s.bet,p=_.findIndex(k=>k===c),f=s.credits,b=E===0&&!Mt,m=b||C||H||!Z,I=b?"loading":C?"spinning":ge?"result":"ready",h=f<_[0],y=o.length>0&&!H&&!C,M=[..._].reverse().find(k=>k<=f),$=`<button class="auto-spin" data-action="auto" title="${g?"Stop Auto":"Auto Spin"}" aria-label="${g?"Stop Auto ("+g.remaining+" left)":"Auto Spin"}" aria-pressed="${!!g}" ${g?`aria-description="${C?"The current round will finish. ":""}${g.remaining} more rounds queued."`:'aria-haspopup="dialog"'} ${!g&&(m||(!bonus&&f<c))?"disabled":""}>
     ${fn()}</button>`,x=`<button class="max-bet" data-action="max-bet" title="Max Bet" aria-label="Max Bet" ${m||bonus||g||M===void 0||c===M?"disabled":""}>${te("maxBet")}</button>`;return`<div class="game-top-bar">${xt()}${prismStatus()}</div><section class="game" data-spinning="${C}" data-phase="${I}">
@@ -473,4 +548,7 @@ oe("weekly-gift-claim").addEventListener("click", () => {
 });
 window.addEventListener("pagehide",()=>{rt()});
 P();
+if(/^https?:$/i.test(location.protocol)){
+  fetch(new URL("catalog.json",Jn).href,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d)applyCatalog(d)}).catch(()=>{});
+}
 })();

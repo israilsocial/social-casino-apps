@@ -15,65 +15,101 @@
   "all_games": [
     {
       "game_id": 1,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Prism Stacks",
       "url": "index.html#game",
       "icon": "assets/jewelglass-cover-0.webp",
+      "other_images": "assets/jewelglass-cover-0.webp",
       "description": "3x3 classic cascading gem slot with 8 paylines, rising cascade multipliers up to 3x, Sun Wild, Prism Free Spins, Gem Chest and Hourglass extension. All credits are virtual."
     },
     {
       "game_id": 2,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Copper Columns",
       "url": "index.html#game-1",
       "icon": "assets/jewelglass-cover-1.webp",
+      "other_images": "assets/jewelglass-cover-1.webp",
       "description": "4x3 clockwork vault slot. Match all 3 symbols vertically in any column; multiple matching columns multiply the payout."
     },
     {
       "game_id": 3,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Ember Crossing",
       "url": "index.html#game-2",
       "icon": "assets/jewelglass-cover-2.webp",
+      "other_images": "assets/jewelglass-cover-2.webp",
       "description": "4x4 molten forge slot with 14 crossing lines covering rows, columns and diagonals."
     },
     {
       "game_id": 4,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Fourfold Garden",
       "url": "index.html#game-3",
       "icon": "assets/jewelglass-cover-3.webp",
+      "other_images": "assets/jewelglass-cover-3.webp",
       "description": "5x4 botanical conservatory with 20 fixed paylines and a 12x Fourfold Corner Bloom bonus."
     },
     {
       "game_id": 5,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Bramble Mosaic",
       "url": "index.html#game-4",
       "icon": "assets/jewelglass-cover-4.webp",
+      "other_images": "assets/jewelglass-cover-4.webp",
       "description": "5x5 twilight orchard slot with 4+ edge-connected cluster pays and cascading refills up to 3x."
     },
     {
       "game_id": 6,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Aerie Trail",
       "url": "index.html#game-5",
       "icon": "assets/jewelglass-cover-5.webp",
+      "other_images": "assets/jewelglass-cover-5.webp",
       "description": "5x3 alpine citadel slot with 243 left-to-right ways to win."
     },
     {
       "game_id": 7,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Dynamo Hall",
       "url": "index.html#game-6",
       "icon": "assets/jewelglass-cover-6.webp",
+      "other_images": "assets/jewelglass-cover-6.webp",
       "description": "4x4 art-deco generator slot paying anywhere for 5 or more matching symbols."
     },
     {
       "game_id": 8,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Storm Loom",
       "url": "index.html#game-7",
       "icon": "assets/jewelglass-cover-7.webp",
+      "other_images": "assets/jewelglass-cover-7.webp",
       "description": "3x5 tall tempest loom slot with 9 row and diagonal paylines."
     },
     {
       "game_id": 9,
+      "titles": "",
+      "content": "",
+      "game_data": "",
       "name": "Moonwood Patrol",
       "url": "index.html#game-8",
       "icon": "assets/jewelglass-cover-8.webp",
+      "other_images": "assets/jewelglass-cover-8.webp",
       "description": "5x5 moonlit forest slot with 25 fixed paylines and high-paying Wolf Sun Wilds."
     }
   ]
