@@ -12,7 +12,8 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 ### Android (`jewelglass-arcade-app/android/`)
 - [x] **Unique application ID & namespace:** `com.jewelglass.arcade` (`android/app/build.gradle.kts:22,36`).
 - [x] **Target API level 36:** `targetSdk = 36` (`android/app/build.gradle.kts:38`).
-- [x] **Minimal permissions:** Only `android.permission.INTERNET` declared; no `CAMERA`, `LOCATION`, `MICROPHONE`, or `AD_ID` (`android/app/src/main/AndroidManifest.xml:2`).
+- [x] **Minimal permissions:** The app's own manifest declares only `android.permission.INTERNET` (`android/app/src/main/AndroidManifest.xml:2`). No `CAMERA`, `LOCATION`, or `MICROPHONE`.
+- [ ] **Advertising ID permission:** `appsflyer_sdk` adds `com.google.android.gms.permission.AD_ID` to the merged manifest of every build, even with no AppsFlyer key. Either answer **Yes** to the Play Console advertising ID declaration, or remove the permission before release.
 - [x] **Cleartext traffic disabled:** `android:usesCleartextTraffic="false"` (`android/app/src/main/AndroidManifest.xml:3`).
 - [x] **Portrait & landscape supported:** `android:screenOrientation="fullSensor"` (`android/app/src/main/AndroidManifest.xml:11`) and Flutter orientation allowlist (`lib/main.dart:18-22`).
 - [x] **Signed release AAB built & verified:** `jewelglass-arcade-app/build/app/outputs/bundle/release/app-release.aab` (`42.2 MB`, `jarsigner -verify` passed `jar verified.`).
@@ -69,8 +70,8 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - **Real-Money Gambling / Prizes:** No.
 - **Ads:** No third-party ad networks or gambling ads (`rewarded_ad_enabled: false`).
 - **Data Safety:**
-  - **Offline/no-key build (`APPSFLYER_DEV_KEY` unset):** No user data collected or shared (no account login, no analytics, no server transmission).
-  - **Attribution build (`APPSFLYER_DEV_KEY` set):** Declare AppsFlyer install attribution / device identifiers honestly in Google Play Data Safety and Apple App Privacy Nutrition Labels before submission.
+  - **Offline/no-key build (`APPSFLYER_DEV_KEY` unset):** No user data collected or shared (no account login, AppsFlyer not started, no server transmission).
+  - **Attribution build (`APPSFLYER_DEV_KEY` set):** Data is collected and shared with AppsFlyer. Declare at least device or other IDs and app interactions (`welcome_wheel_completed`, `game_opened`). Check the full list against AppsFlyer's current Data Safety guidance.
 
 ### Google Play Reviewer Notes (Copy-Paste)
 > App Overview:
@@ -84,7 +85,10 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 >
 > Technical Notes:
 > - The app runs fully offline from bundled assets (`catalog.json` has `entryUrl: null` and `rewarded_ad_enabled: false`).
-> - No third-party tracking, analytics, or advertising SDKs are included.
+> - The app shows no third-party ads.
+> - [Use ONE of the two lines below. Delete the other line and this one.]
+> - AppsFlyer OFF (`APPSFLYER_DEV_KEY` unset): The AppsFlyer install attribution SDK is included but is not started in this release, so it sends no data.
+> - AppsFlyer ON (`APPSFLYER_DEV_KEY` set): The AppsFlyer SDK is included and active. It measures install attribution and receives device or install identifiers and app events. It does not receive the date of birth or virtual balance.
 
 ---
 
@@ -93,7 +97,10 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - **Bundle ID:** `com.jewelglass.arcade`
 - **Age Rating:** Mark **Frequent/Intense Simulated Gambling** (17+ / 18+ per regional tier).
 - **Export Compliance:** `ITSAppUsesNonExemptEncryption` is set to `false` in `Info.plist`.
-- **App Privacy (Nutrition Labels):** **Data Not Collected** (verified against `pubspec.yaml:9-15`: no analytics, crash reporting, or ad SDKs; age gate and virtual balance stay strictly local on-device).
+- **App Privacy (Nutrition Labels):** Depends on the release. `appsflyer_sdk` is included in every build (`pubspec.yaml:15`). The age gate and virtual balance stay on the device in both cases.
+  - **AppsFlyer off (`APPSFLYER_DEV_KEY` unset):** **Data Not Collected**. The SDK is not started (`lib/appsflyer_service.dart`).
+  - **AppsFlyer on (`APPSFLYER_DEV_KEY` set):** Do not select Data Not Collected. Declare at least Device ID and Product Interaction, and say whether they are used for tracking. Check the full list against AppsFlyer's current App Privacy guidance.
+  - [ ] **App Tracking Transparency:** `Info.plist` has the usage text, but no code in `lib/` shows the permission prompt. Add the prompt before an AppsFlyer release that tracks users on iOS.
 - **Guideline 5.3 (Gaming & Gambling) & 4.2 (Minimum Functionality) Notes:**
   - All 9 games are original, self-contained HTML5 Canvas + Web Audio slot engines bundled locally with native Flutter shell integration (native haptics bridge `JGHaptics`, native orientation handling, native lifecycle audio pause/resume, offline-first asset bundle).
   - No remote executable code is downloaded; no real-money links or external gambling promotions exist anywhere in the app.
