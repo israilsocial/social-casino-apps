@@ -123,14 +123,30 @@ class GameLocation {
         path.startsWith('${base}games/');
   }
 
+  static const _allowedQueryKeys = <String>{
+    'platform',
+    'af_status',
+    'media_source',
+    'campaign',
+    'campaign_id',
+    'appsflyer_id',
+  };
+
+  static bool _hasOnlyAllowedQueryKeys(Uri url) {
+    if (!url.hasQuery) return true;
+    return url.queryParameters.keys.every(_allowedQueryKeys.contains);
+  }
+
   bool permits(String value) {
     if (value.contains('..')) return false;
     final url = Uri.tryParse(value);
-    if (url == null || url.userInfo.isNotEmpty || url.hasQuery) return false;
+    if (url == null || url.userInfo.isNotEmpty) return false;
+    if (!_hasOnlyAllowedQueryKeys(url)) return false;
     if (remote case final approved?) {
       return _permitsUnderBase(url, approved);
     }
-    if (url.scheme == 'file' &&
+    if (!url.hasQuery &&
+        url.scheme == 'file' &&
         url.host.isEmpty &&
         url.path.endsWith('/flutter_assets/$asset')) {
       return true;

@@ -1,6 +1,6 @@
 # Jewelglass Arcade: Store Submission Checklist & Review Notes
 
-App: **Jewelglass Arcade** (`jewelglass-arcade`)
+App: **Jewelglass Arcade** (`jewelglass-arcade-app`)
 Package / Bundle ID: `com.jewelglass.arcade`
 Version: `1.0.0+1` (`pubspec.yaml:4`)
 Last verified: 2026-12-18 (local builds and checks; not yet submitted to any store)
@@ -9,22 +9,22 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 
 ## 1. Technical Readiness Checklist (Verified in Code)
 
-### Android (`jewelglass-arcade/android/`)
+### Android (`jewelglass-arcade-app/android/`)
 - [x] **Unique application ID & namespace:** `com.jewelglass.arcade` (`android/app/build.gradle.kts:22,36`).
 - [x] **Target API level 36:** `targetSdk = 36` (`android/app/build.gradle.kts:38`).
 - [x] **Minimal permissions:** Only `android.permission.INTERNET` declared; no `CAMERA`, `LOCATION`, `MICROPHONE`, or `AD_ID` (`android/app/src/main/AndroidManifest.xml:2`).
 - [x] **Cleartext traffic disabled:** `android:usesCleartextTraffic="false"` (`android/app/src/main/AndroidManifest.xml:3`).
 - [x] **Portrait & landscape supported:** `android:screenOrientation="fullSensor"` (`android/app/src/main/AndroidManifest.xml:11`) and Flutter orientation allowlist (`lib/main.dart:18-22`).
-- [x] **Signed release AAB built & verified:** `jewelglass-arcade/build/app/outputs/bundle/release/app-release.aab` (`42.2 MB`, `jarsigner -verify` passed `jar verified.`).
+- [x] **Signed release AAB built & verified:** `jewelglass-arcade-app/build/app/outputs/bundle/release/app-release.aab` (`42.2 MB`, `jarsigner -verify` passed `jar verified.`).
 
-### iOS (`jewelglass-arcade/ios/`)
+### iOS (`jewelglass-arcade-app/ios/`)
 - [x] **Display & bundle name:** `Jewelglass Arcade` (`ios/Runner/Info.plist:10,18`).
 - [x] **Export compliance flag:** `ITSAppUsesNonExemptEncryption = false` (`ios/Runner/Info.plist:27-28`).
 - [x] **Orientations configured:** Portrait + Landscape Left/Right (`ios/Runner/Info.plist:58-63`).
 - [ ] **macOS / Xcode archive & physical iOS device test:** Not run on this Windows machine (requires macOS + Xcode + Apple Developer signing profile).
 
 ### App Security, Privacy & Store Policy
-- [x] **Zero third-party tracking/analytics SDKs shipped:** `pubspec.yaml:9-15` includes only `flutter`, `webview_flutter`, `audioplayers`, and `web` (no Firebase, AppsFlyer, Facebook SDK, or Sentry).
+- [x] **Optional build-time AppsFlyer attribution (`appsflyer_sdk`):** Configured exclusively via `--dart-define=APPSFLYER_DEV_KEY=...` and `--dart-define=APPSFLYER_IOS_APP_ID=...` (`lib/appsflyer_service.dart`); disabled no-op when empty, zero hardcoded keys in Git, `showDebug: kDebugMode`, iOS ATT string declared in `ios/Runner/Info.plist`. No Firebase, Facebook SDK, or Sentry shipped (`pubspec.yaml:9-16`).
 - [x] **WebView permissions auto-denied:** `onPermissionRequest: (request) => unawaited(request.deny())` (`lib/main.dart:106`).
 - [x] **Strict origin allowlist & path-traversal guard:** Enforced by `lib/game_location.dart` and verified by `flutter test` (`11/11` passed).
 - [x] **Offline bundled default & ads disabled:** `entryUrl: null` and `rewarded_ad_enabled: false` (`catalog.json:2,5`).
@@ -34,7 +34,7 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 
 ### Human / Store Console Actions Remaining Before Publish
 - [ ] **Privacy Policy URL:** Host a live public Privacy Policy page and enter its URL in Play Console and App Store Connect (and link it inside the app if switching from the bundled policy view).
-- [x] **Store graphics:** Generated and visually verified in `jewelglass-arcade/store-assets/` (`icon-512x512.png`, `feature-graphic-1024x500.png`, 4x `1080x1920` portrait phone screenshots, and 1x `1920x1080` landscape screenshot).
+- [x] **Store graphics:** Generated and visually verified in `jewelglass-arcade-app/store-assets/` (`icon-512x512.png`, `feature-graphic-1024x500.png`, 4x `1080x1920` portrait phone screenshots, and 1x `1920x1080` landscape screenshot).
 - [ ] **Google Play App Signing:** Enroll the upload key when creating the app in Play Console; keep `android/key.properties` and the upload keystore backed up securely outside source control.
 - [ ] **IARC & Apple Age Rating questionnaires:** Complete honestly (see exact answers below).
 - [ ] **Physical device smoke test:** Test the release build on a physical Android device (and physical iOS device once archived on macOS).
@@ -69,7 +69,8 @@ Last verified: 2026-12-18 (local builds and checks; not yet submitted to any sto
 - **Real-Money Gambling / Prizes:** No.
 - **Ads:** No third-party ad networks or gambling ads (`rewarded_ad_enabled: false`).
 - **Data Safety:**
-  - Does your app collect or share any required user data types? **No** (no account login, no analytics SDK, no advertising ID, no server transmission; date-of-birth age check and virtual credit state are stored locally on-device only).
+  - **Offline/no-key build (`APPSFLYER_DEV_KEY` unset):** No user data collected or shared (no account login, no analytics, no server transmission).
+  - **Attribution build (`APPSFLYER_DEV_KEY` set):** Declare AppsFlyer install attribution / device identifiers honestly in Google Play Data Safety and Apple App Privacy Nutrition Labels before submission.
 
 ### Google Play Reviewer Notes (Copy-Paste)
 > App Overview:
