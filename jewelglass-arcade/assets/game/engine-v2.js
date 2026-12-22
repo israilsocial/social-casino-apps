@@ -88,7 +88,7 @@
       tagline: "3x3 classic gem reels with 8 paylines and cascades",
       instructions: "Match 3 identical symbols across any row, column or diagonal on a classic 3x3 board (8 paylines). Winning symbols cascade out and refill up to 4 times per spin with 1x, 1.5x, 2x and 3x multipliers.",
       theme: { glow: "#ffcf48", accent: "#4beaff", spark: "#ff8cf0", particle: "shard" },
-      audio: { bpm: 108, wave: "triangle", bassWave: "sine", scale: [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25], pattern: [0, 2, 4, 7, 6, 4, 2, 3], bass: [130.81, 130.81, 146.83, 164.81] },
+      audio: { wave: "triangle", scale: [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25] },
     },
     {
       id: 1,
@@ -110,7 +110,7 @@
       tagline: "4x3 stacked copper columns with multi-column multipliers",
       instructions: "Match all 3 symbols vertically in any of the 4 columns on a 4x3 vault board. When 2 or more columns match on the same spin, every matching column payout multiplies by the total number of matching columns.",
       theme: { glow: "#f6a54c", accent: "#39c4ff", spark: "#ffe09a", particle: "spark" },
-      audio: { bpm: 114, wave: "triangle", bassWave: "triangle", scale: [293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33], pattern: [0, 4, 2, 5, 4, 3, 2, 1], bass: [146.83, 146.83, 174.61, 164.81] },
+      audio: { wave: "triangle", scale: [293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33] },
     },
     {
       id: 2,
@@ -135,7 +135,7 @@
       tagline: "4x4 forge grid with 14 rows, columns and diagonals",
       instructions: "Match 3 or 4 symbols along 14 crossing lines on a 4x4 forge board: 4 rows, 4 columns, 2 main diagonals and 4 offset diagonals.",
       theme: { glow: "#ff6b2b", accent: "#ffd452", spark: "#ff9b42", particle: "ember" },
-      audio: { bpm: 98, wave: "sawtooth", bassWave: "sine", scale: [220.0, 233.08, 277.18, 293.66, 329.63, 349.23, 392.0, 440.0], pattern: [0, 1, 4, 3, 2, 4, 5, 3], bass: [110.0, 110.0, 116.54, 146.83] },
+      audio: { wave: "sawtooth", scale: [220.0, 233.08, 277.18, 293.66, 329.63, 349.23, 392.0, 440.0] },
     },
     {
       id: 3,
@@ -161,7 +161,7 @@
       tagline: "5x4 conservatory with 20 paylines and 4-Corner Bloom",
       instructions: "Match 3, 4 or 5 symbols left-to-right on 20 fixed paylines across a 5x4 board. Matching all four outer corners awards a 12x Fourfold Corner Bloom bonus.",
       theme: { glow: "#5be67b", accent: "#ffe46b", spark: "#a9ff9c", particle: "petal" },
-      audio: { bpm: 102, wave: "sine", bassWave: "triangle", scale: [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99], pattern: [0, 2, 4, 5, 4, 2, 1, 3], bass: [196.0, 196.0, 164.81, 146.83] },
+      audio: { wave: "sine", scale: [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99] },
     },
     {
       id: 4,
@@ -185,7 +185,7 @@
       tagline: "5x5 cascading cluster pays in a twilight orchard",
       instructions: "Connect 4 or more identical symbols horizontally or vertically on a 5x5 board to score a cluster. Winning clusters cascade out and refill up to 4 drops with rising multipliers up to 3x.",
       theme: { glow: "#d26bff", accent: "#ff72c6", spark: "#f3b0ff", particle: "spore" },
-      audio: { bpm: 96, wave: "sine", bassWave: "sine", scale: [329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25], pattern: [0, 2, 4, 6, 4, 3, 2, 1], bass: [164.81, 164.81, 130.81, 146.83] },
+      audio: { wave: "sine", scale: [329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25] },
     },
     {
       id: 5,
@@ -208,7 +208,7 @@
       tagline: "5x3 alpine reels with 243 ways to win",
       instructions: "Match any symbol on 3, 4 or 5 consecutive reels starting from the left on a 5x3 board (243 ways). Multiple matches on the same reel multiply the number of winning ways.",
       theme: { glow: "#63c8ff", accent: "#fff0b0", spark: "#c7eeff", particle: "feather" },
-      audio: { bpm: 112, wave: "triangle", bassWave: "sine", scale: [349.23, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 698.46], pattern: [0, 2, 4, 7, 5, 4, 2, 4], bass: [174.61, 174.61, 196.0, 164.81] },
+      audio: { wave: "triangle", scale: [349.23, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 698.46] },
     },
     {
       id: 6,
@@ -231,7 +231,7 @@
       tagline: "4x4 pay-anywhere generator with 5+ symbol charges",
       instructions: "Land 5 or more of the same symbol anywhere on the 4x4 board to pay. Each additional matching symbol boosts the payout. Turbine Wilds join any group of 3 or more matching symbols.",
       theme: { glow: "#35b6ff", accent: "#ffe159", spark: "#8ff0ff", particle: "arc" },
-      audio: { bpm: 118, wave: "square", bassWave: "triangle", scale: [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 440.0], pattern: [0, 4, 2, 5, 7, 4, 3, 2], bass: [110.0, 110.0, 130.81, 146.83] },
+      audio: { wave: "square", scale: [220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 392.0, 440.0] },
     },
     {
       id: 7,
@@ -256,7 +256,7 @@
       tagline: "3x5 tall storm loom with 9 row and diagonal lines",
       instructions: "Match 3 identical symbols across any of the 5 rows or 4 storm diagonals on a tall 3x5 loom board.",
       theme: { glow: "#6ea4ff", accent: "#ffe866", spark: "#c5d9ff", particle: "bolt" },
-      audio: { bpm: 110, wave: "sawtooth", bassWave: "triangle", scale: [246.94, 277.18, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88], pattern: [0, 3, 5, 7, 5, 4, 2, 0], bass: [123.47, 123.47, 146.83, 164.81] },
+      audio: { wave: "sawtooth", scale: [246.94, 277.18, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88] },
     },
     {
       id: 8,
@@ -281,7 +281,7 @@
       tagline: "5x5 moonlit forest with 25 paylines and Wolf Pack Wilds",
       instructions: "Match 3, 4 or 5 identical symbols left-to-right across 25 fixed paylines on a 5x5 board. Wolf Sun Wilds substitute for any regular symbol and pay their own high-value lines.",
       theme: { glow: "#9ec5ff", accent: "#ffd97d", spark: "#e4efff", particle: "stardust" },
-      audio: { bpm: 92, wave: "sine", bassWave: "sine", scale: [293.66, 329.63, 349.23, 392.0, 440.0, 466.16, 523.25, 587.33], pattern: [0, 4, 2, 6, 5, 4, 2, 0], bass: [146.83, 146.83, 116.54, 130.81] },
+      audio: { wave: "sine", scale: [293.66, 329.63, 349.23, 392.0, 440.0, 466.16, 523.25, 587.33] },
     },
   ];
 
@@ -987,18 +987,217 @@
     ctx.restore();
   }
 
-  // Unique per-game Web Audio synthesizer (BGM loops + 11 SFX cues)
+  // Background music, one track per game. Chords are [semitones above root, type],
+  // one per bar. Melody and arp numbers pick chord notes, null is a rest.
+  const CHORDS = { M: [0, 4, 7], m: [0, 3, 7], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10], D7: [0, 4, 7, 10], s: [0, 5, 7] };
+  const MUSIC = [
+    // Prism Stacks: bright and sparkling
+    { bpm: 108, root: 48, lead: "bell", beat: "soft", chords: [[0, "M7"], [7, "M"], [9, "m7"], [5, "M7"], [0, "M7"], [4, "m7"], [5, "M7"], [7, "s"]], arp: [0, 2, 1, 3, 2, 4, 3, 1], tune: [4, null, 5, 4, null, 3, 2, null, 3, null, 4, null, 2, null, null, null] },
+    // Copper Columns: ticking clockwork
+    { bpm: 114, root: 50, lead: "pluck", beat: "clock", chords: [[0, "m7"], [5, "M"], [0, "m7"], [10, "M"], [3, "M"], [5, "M"], [10, "M"], [0, "m"]], arp: [0, 3, 1, 3, 2, 3, 1, 3], tune: [3, 3, null, 4, null, 3, 2, null, 3, null, 2, null, 1, null, 2, null] },
+    // Ember Crossing: dark and driving
+    { bpm: 98, root: 45, lead: "warm", beat: "drive", chords: [[0, "m"], [0, "m"], [1, "M"], [0, "m"], [5, "m"], [0, "m"], [1, "M"], [7, "M"]], arp: [0, 0, 2, 0, 3, 0, 2, 1], tune: [3, null, null, 4, null, null, 3, null, 5, null, 4, null, 3, null, null, null] },
+    // Fourfold Garden: light and airy
+    { bpm: 102, root: 43, lead: "flute", beat: "soft", chords: [[0, "M"], [5, "M7"], [2, "m7"], [7, "M"], [9, "m7"], [5, "M7"], [0, "M"], [7, "s"]], arp: [0, 1, 2, 3, 4, 3, 2, 1], tune: [3, null, null, 4, 5, null, 4, null, 3, null, 2, null, 3, null, null, null] },
+    // Bramble Mosaic: wistful twilight harp
+    { bpm: 96, root: 52, lead: "pluck", beat: "brush", chords: [[0, "m7"], [8, "M7"], [3, "M"], [10, "M"], [5, "m7"], [0, "m7"], [8, "M7"], [10, "s"]], arp: [0, 2, 3, 4, 5, 4, 3, 2], tune: [5, null, 4, null, 3, null, null, 2, 3, null, 4, null, null, null, 2, null] },
+    // Aerie Trail: open and uplifting
+    { bpm: 112, root: 53, lead: "flute", beat: "drive", chords: [[0, "M"], [2, "M"], [9, "m7"], [7, "M"], [5, "M7"], [0, "M"], [2, "m7"], [7, "s"]], arp: [0, 2, 3, 2, 4, 2, 3, 2], tune: [2, null, 3, null, 4, null, 5, null, 4, null, null, 3, 4, null, null, null] },
+    // Dynamo Hall: art-deco swing
+    { bpm: 118, root: 45, lead: "pluck", beat: "swing", chords: [[0, "m7"], [5, "D7"], [10, "M7"], [3, "M7"], [8, "M7"], [2, "m7"], [7, "D7"], [0, "m7"]], arp: [null, 2, null, 3, null, 2, null, 1], tune: [4, null, 3, 4, null, 5, null, 3, null, 2, null, 3, 1, null, null, null] },
+    // Storm Loom: tense and rolling
+    { bpm: 110, root: 47, lead: "warm", beat: "drive", chords: [[0, "m"], [8, "M"], [3, "M"], [10, "M"], [0, "m"], [5, "m"], [8, "M"], [7, "M"]], arp: [0, 2, 3, 2, 0, 2, 4, 2], tune: [5, null, null, 4, 3, null, 4, null, 2, null, 3, null, null, null, 3, 4] },
+    // Moonwood Patrol: slow and mysterious
+    { bpm: 92, root: 50, lead: "bell", beat: "brush", chords: [[0, "m"], [8, "M7"], [5, "m7"], [0, "m"], [3, "M7"], [10, "M"], [8, "M7"], [7, "s"]], arp: [0, null, 2, 3, null, 4, 3, null], tune: [4, null, null, null, 3, null, 5, null, 4, null, null, 2, null, null, null, null] },
+  ];
+  const MUSIC_BARS = 16;
+  const MUSIC_TAIL = 2;
+
+  const MUSIC_RATE = 32000;
+
+  // Renders two bars plus their ringing tail, off the main thread.
+  function renderBars(m, fast, firstBar) {
+    const rate = MUSIC_RATE;
+    const eighth = 30 / (m.bpm * (fast ? 1.12 : 1));
+    const bar = eighth * 8;
+    const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ctx = new AC(2, Math.ceil((bar * 2 + MUSIC_TAIL) * rate), rate);
+    const hz = (note) => 440 * Math.pow(2, (note + (fast ? 2 : 0) - 69) / 12);
+
+    const echo = ctx.createDelay(1);
+    echo.delayTime.value = eighth * 1.5;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.28;
+    echo.connect(feedback).connect(echo);
+    echo.connect(ctx.destination);
+    const bus = (cutoff, pan, send) => {
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = cutoff;
+      let out = lp;
+      if (ctx.createStereoPanner) {
+        out = ctx.createStereoPanner();
+        out.pan.value = pan;
+        lp.connect(out);
+      }
+      out.connect(ctx.destination);
+      if (send) {
+        const g = ctx.createGain();
+        g.gain.value = send;
+        out.connect(g).connect(echo);
+      }
+      return lp;
+    };
+    const pad = bus(1100, 0, 0.1);
+    const bass = bus(480, 0, 0);
+    const arp = bus(2600, -0.35, 0.3);
+    const lead = bus(3200, 0.25, 0.35);
+    const drums = bus(9000, 0, 0);
+
+    const play = (out, freq, t, dur, gain, wave, attack, endFreq) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = wave;
+      o.frequency.setValueAtTime(freq, t);
+      if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur * 0.6);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(gain, t + attack);
+      g.gain.setTargetAtTime(0, t + Math.max(attack, dur * 0.35), dur * 0.22);
+      o.connect(g).connect(out);
+      o.start(t);
+      o.stop(t + dur * 1.6);
+    };
+    const noise = ctx.createBuffer(1, rate / 4, rate);
+    const nd = noise.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    const hiss = ctx.createBiquadFilter();
+    hiss.type = "highpass";
+    hiss.frequency.value = 5200;
+    hiss.connect(drums);
+    const hit = (t, gain, dur) => {
+      const n = ctx.createBufferSource();
+      const g = ctx.createGain();
+      n.buffer = noise;
+      g.gain.setValueAtTime(gain, t);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      n.connect(g).connect(hiss);
+      n.start(t);
+      n.stop(t + dur);
+    };
+    const kick = (t, gain) => play(drums, 120, t, 0.24, gain, "sine", 0.003, 46);
+    const leads = {
+      bell: (f, t) => { play(lead, f, t, 0.9, 0.13, "sine", 0.004); play(lead, f * 3, t, 0.35, 0.035, "sine", 0.003); },
+      pluck: (f, t) => { play(lead, f, t, 0.5, 0.15, "triangle", 0.004); play(lead, f * 2, t, 0.22, 0.04, "sine", 0.003); },
+      flute: (f, t) => { play(lead, f, t, 0.75, 0.13, "sine", 0.05); play(lead, f * 2, t, 0.6, 0.022, "sine", 0.07); },
+      warm: (f, t) => { play(lead, f, t, 0.7, 0.05, "sawtooth", 0.02); play(lead, f / 2, t, 0.7, 0.07, "triangle", 0.02); },
+    };
+
+    for (let b = firstBar; b < firstBar + 2; b++) {
+      const t0 = (b - firstBar) * bar;
+      const [step, type] = m.chords[b % m.chords.length];
+      const tones = CHORDS[type];
+      // Fold high roots down, so chords stay close to each other.
+      const base = m.root + (step > 7 ? step - 12 : step);
+      const tone = (i) => base + tones[i % tones.length] + 12 * Math.floor(i / tones.length);
+      const full = b >= MUSIC_BARS / 2;
+
+      tones.forEach((n) => {
+        play(pad, hz(base + 12 + n), t0, bar * 0.95, 0.05, "triangle", 0.18);
+        play(pad, hz(base + 12 + n) * 1.004, t0, bar * 0.95, 0.028, "sawtooth", 0.25);
+      });
+
+      const low = base > 47 ? base - 12 : base;
+      if (m.beat === "swing") {
+        [0, 2, 1, 2].forEach((c, i) => play(bass, hz(low + tones[c]), t0 + i * 2 * eighth, eighth * 1.8, 0.24, "triangle", 0.01));
+      } else {
+        const steps = m.beat === "drive" ? [0, 2, 3, 4, 6, 7] : [0, 3, 4, 6];
+        steps.forEach((i) => play(bass, hz(low + (i === 6 ? 7 : 0)), t0 + i * eighth, eighth * 1.6, 0.24, "triangle", 0.01));
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const late = m.beat === "swing" && i % 2 ? eighth * 0.3 : 0;
+        const t = t0 + i * eighth + late;
+        const a = m.arp[i];
+        if (a !== null) play(arp, hz(tone(a) + 12), t, eighth * 1.7, full ? 0.06 : 0.085, "triangle", 0.005);
+        const note = m.tune[(b % 2) * 8 + i];
+        // The second half carries the melody, the first half only hints at it.
+        if (note !== null && (full || b % 4 === 3)) leads[m.lead](hz(tone(note) + 12), t);
+
+        if (m.beat === "drive") {
+          if (i % 4 === 0) kick(t, 0.32);
+          hit(t, i % 4 === 2 ? 0.1 : 0.035, i % 4 === 2 ? 0.13 : 0.04);
+        } else if (m.beat === "clock") {
+          if (i % 4 === 0) kick(t, 0.24);
+          play(drums, i % 2 ? 1500 : 2100, t, 0.04, 0.035, "sine", 0.002);
+          if (i % 4 === 2) hit(t, 0.06, 0.08);
+        } else if (m.beat === "swing") {
+          if (i === 0 || i === 4) kick(t, 0.2);
+          if (i % 2 === 0 || i === 3 || i === 7) hit(t, i % 4 === 2 ? 0.075 : 0.045, 0.09);
+        } else if (m.beat === "brush") {
+          if (i === 0) kick(t, 0.2);
+          if (i % 2 === 0) hit(t, i === 4 ? 0.055 : 0.025, 0.16);
+        } else {
+          if (i === 0 || i === 5) kick(t, 0.24);
+          hit(t, i === 4 ? 0.07 : 0.022, i === 4 ? 0.12 : 0.04);
+        }
+        if (fast && i % 2 === 1) hit(t, 0.05, 0.05);
+      }
+    }
+
+    // The callback form also works on older iOS versions.
+    return new Promise((resolve, reject) => {
+      ctx.oncomplete = (e) => resolve(e.renderedBuffer);
+      ctx.startRendering()?.catch?.(reject);
+    });
+  }
+
+  // Builds a full loop before playback, so playing it costs nothing per frame.
+  // Short pieces render several times faster than one long one.
+  async function renderMusic(ctx, gameIndex, fast) {
+    const m = MUSIC[gameIndex] || MUSIC[0];
+    const bar = 240 / (m.bpm * (fast ? 1.12 : 1));
+    const frames = Math.round(bar * MUSIC_BARS * MUSIC_RATE);
+    const buffer = ctx.createBuffer(2, frames, MUSIC_RATE);
+    const mix = [buffer.getChannelData(0), buffer.getChannelData(1)];
+    for (let b = 0; b < MUSIC_BARS; b += 2) {
+      const piece = await renderBars(m, fast, b);
+      const at = Math.round(b * bar * MUSIC_RATE);
+      mix.forEach((out, c) => {
+        const d = piece.getChannelData(c);
+        // The last tail wraps to the start, so the loop has no seam.
+        const head = Math.min(d.length, frames - at);
+        for (let i = 0; i < head; i++) out[at + i] += d[i];
+        for (let i = head; i < d.length; i++) out[i - head] += d[i];
+      });
+    }
+    let sum = 0;
+    let peak = 0;
+    let count = 0;
+    for (const d of mix) {
+      for (let i = 0; i < frames; i += 7) {
+        const v = Math.abs(d[i]);
+        sum += v * v;
+        if (v > peak) peak = v;
+        count++;
+      }
+    }
+    // Same loudness for every track, without clipping.
+    const level = Math.min(0.085 / Math.sqrt(sum / count), 0.5 / peak);
+    return { buffer, length: frames / MUSIC_RATE, level };
+  }
+
+  // Web Audio engine: rendered music loops and synthesized sound effects
   class GameAudioEngine {
     constructor() {
       this.ctx = null;
       this.musicGain = null;
       this.sfxGain = null;
-      this.musicTimer = null;
+      this.music = null;
+      this.musicCache = new Map();
       this.musicEnabled = false;
       this.sfxEnabled = true;
       this.gameIndex = 0;
       this.inFreeSpins = false;
-      this.step = 0;
     }
 
     ensureContext() {
@@ -1008,11 +1207,7 @@
       if (!this.ctx) {
         this.ctx = new AC();
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.value = 0.16;
-        const lp = this.ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.frequency.value = 1850;
-        this.musicGain.connect(lp).connect(this.ctx.destination);
+        this.musicGain.connect(this.ctx.destination);
 
         this.sfxGain = this.ctx.createGain();
         this.sfxGain.gain.value = 0.42;
@@ -1064,30 +1259,52 @@
     startMusic() {
       const ctx = this.ensureContext();
       if (!ctx || !this.musicEnabled) return;
-      if (this.musicTimer !== null) return;
-      const prof = GAMES[this.gameIndex]?.audio || GAMES[0].audio;
-      const stepMs = Math.round((60000 / prof.bpm) / (this.inFreeSpins ? 2.2 : 2));
-      const tick = () => {
-        if (!this.musicEnabled || !this.ctx || this.ctx.state !== "running") return;
-        const p = GAMES[this.gameIndex]?.audio || GAMES[0].audio;
-        const idx = this.step % p.pattern.length;
-        const note = p.scale[p.pattern[idx]] * (this.inFreeSpins ? 1.25 : 1);
-        this.tone(note, 0, (stepMs / 1000) * 1.45, 0.22, p.wave, this.musicGain);
-        if (this.step % 2 === 0) {
-          const bass = p.bass[(this.step / 2) % p.bass.length];
-          this.tone(bass, 0, (stepMs / 1000) * 1.9, 0.26, p.bassWave, this.musicGain);
-        }
-        this.step++;
-      };
-      tick();
-      this.musicTimer = window.setInterval(tick, stepMs);
+      const key = this.gameIndex + (this.inFreeSpins ? "f" : "");
+      if (this.music?.key === key) return;
+      this.stopMusic();
+      const music = { key, source: null, gain: null };
+      this.music = music;
+      this.loadMusic(key).then((track) => {
+        // The player may have left or changed game while the track was rendering.
+        if (this.music !== music) return;
+        const offset = track.offset % track.length;
+        music.source = ctx.createBufferSource();
+        music.source.buffer = track.buffer;
+        music.source.loop = true;
+        music.gain = ctx.createGain();
+        music.gain.gain.setValueAtTime(0, ctx.currentTime);
+        music.gain.gain.linearRampToValueAtTime(track.level, ctx.currentTime + 0.6);
+        music.source.connect(music.gain).connect(this.musicGain);
+        music.source.start(0, offset);
+        music.track = track;
+        music.startedAt = ctx.currentTime - offset;
+      }).catch(() => {
+        if (this.music === music) this.music = null;
+      });
+    }
+
+    loadMusic(key) {
+      let track = this.musicCache.get(key);
+      if (!track) {
+        track = renderMusic(this.ctx, parseInt(key, 10), key.endsWith("f")).then((t) => ({ ...t, offset: 0 }));
+        track.catch(() => this.musicCache.delete(key));
+      }
+      // Keep only the two latest tracks, about 10 MB each.
+      this.musicCache.delete(key);
+      this.musicCache.set(key, track);
+      if (this.musicCache.size > 2) this.musicCache.delete(this.musicCache.keys().next().value);
+      return track;
     }
 
     stopMusic() {
-      if (this.musicTimer !== null) {
-        clearInterval(this.musicTimer);
-        this.musicTimer = null;
-      }
+      const music = this.music;
+      this.music = null;
+      if (!music?.source) return;
+      const now = this.ctx.currentTime;
+      music.track.offset = now - music.startedAt;
+      music.gain.gain.cancelScheduledValues(now);
+      music.gain.gain.setTargetAtTime(0, now, 0.05);
+      music.source.stop(now + 0.3);
     }
 
     stopAll() {
